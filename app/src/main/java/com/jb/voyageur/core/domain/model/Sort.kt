@@ -37,10 +37,14 @@ data class Sort(
         val firstVar = description.indexOf(" variable")
         val start = if (firstR != -1) firstR else if (firstVar != -1) firstVar else -1
         
-        if (start != -1) {
-            return description.substring(start).trim()
+        val full = if (start != -1) {
+            description.substring(start).trim()
+        } else {
+            if (difficulte != null) "R-$difficulte" else "variable"
         }
-        return if (difficulte != null) "R-$difficulte" else "variable"
+        
+        // Supprimer les patterns "rx" ou "rx+" (ex: r3, r1+)
+        return full.replace(Regex("\\s*r\\d+\\+?"), "").trim()
     }
 
     fun calculerCoutDeBase(): Int {

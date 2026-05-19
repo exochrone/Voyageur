@@ -122,13 +122,13 @@ class CaracteristiquesViewModel @Inject constructor(
                                            voyageur.sorts.isNotEmpty()
                     
                     if (aDesPointsDraconic) {
-                        val conf = if (voyageur.nom.isNotBlank()) {
-                            ConfirmationHautRevant(nom = voyageur.nom, futurEtat = false)
+                        val nomAffichage = if (voyageur.nom.isNotBlank()) {
+                            NomAffichage.Texte(voyageur.nom)
                         } else {
                             val resId = if (voyageur.sexe == Sexe.HOMME) R.string.le_voyageur else R.string.la_voyageuse
-                            ConfirmationHautRevant(nomRes = resId, futurEtat = false)
+                            NomAffichage.Ressource(resId)
                         }
-                        _confirmationHautRevant.value = conf
+                        _confirmationHautRevant.value = ConfirmationHautRevant(nomAffichage, false)
                         return@launch
                     }
                 }
@@ -219,9 +219,13 @@ sealed interface CaracteristiquesUiState {
     ) : CaracteristiquesUiState
 }
 
+sealed interface NomAffichage {
+    data class Texte(val nom: String) : NomAffichage
+    data class Ressource(val resId: Int) : NomAffichage
+}
+
 data class ConfirmationHautRevant(
-    val nom: String? = null,
-    val nomRes: Int? = null,
+    val nomAffichage: NomAffichage,
     val futurEtat: Boolean
 )
 

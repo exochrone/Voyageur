@@ -48,7 +48,10 @@ fun CaracteristiquesScreen(
     val windowSizeClass = calculateWindowSizeClass(context as android.app.Activity)
 
     confirmationHautRevant?.let { conf ->
-        val displayedName = conf.nom ?: stringResource(conf.nomRes!!)
+        val displayedName = when (val na = conf.nomAffichage) {
+            is NomAffichage.Texte -> na.nom
+            is NomAffichage.Ressource -> stringResource(na.resId)
+        }
         AlertDialog(
             onDismissRequest = viewModel::annulerChangementHautRevant,
             title = { Text(stringResource(R.string.vrai_revant_confirmation_titre)) },

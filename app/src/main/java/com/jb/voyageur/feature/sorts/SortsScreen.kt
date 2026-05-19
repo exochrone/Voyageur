@@ -292,17 +292,16 @@ fun AchatSortDialog(
         },
         text = {
             Column {
-                sort.tmr?.let {
-                    Text(text = "TMR : $it", fontFamily = FontFamily.Serif)
+                if (estConnu) {
+                    Text(stringResource(R.string.sorts_deja_connu), fontWeight = FontWeight.Bold, color = VoyageurColors.NomCaracteristique)
+                    Spacer(Modifier.height(8.dp))
                 }
+
                 Text(text = "Difficulté : ${sort.diffFull}", fontFamily = FontFamily.Serif)
                 
                 Spacer(Modifier.height(8.dp))
 
-                if (estConnu) {
-                    Text(stringResource(R.string.sorts_deja_connu), fontWeight = FontWeight.Bold, color = VoyageurColors.NomCaracteristique)
-                    Spacer(Modifier.height(4.dp))
-                } else if (!accessible) {
+                if (!estConnu && !accessible) {
                     Text(stringResource(R.string.sorts_inaccessible_niveau, sort.voie.name.lowercase()), color = VoyageurColors.ValeurCaracteristique)
                     Spacer(Modifier.height(4.dp))
                 }
@@ -311,11 +310,15 @@ fun AchatSortDialog(
                 if (supplement > 0) {
                     Text(stringResource(R.string.sorts_supplement, supplement), fontFamily = FontFamily.Serif)
                 }
-                Text(
-                    text = stringResource(R.string.sorts_total, if (estConnu) coutBase + supplement else coutTotal),
-                    fontFamily = FontFamily.Serif,
-                    fontWeight = FontWeight.Bold
-                )
+                
+                val finalTotal = if (estConnu) coutBase + supplement else coutTotal
+                if (finalTotal != coutBase) {
+                    Text(
+                        text = stringResource(R.string.sorts_total, finalTotal),
+                        fontFamily = FontFamily.Serif,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         },
         confirmButton = {
