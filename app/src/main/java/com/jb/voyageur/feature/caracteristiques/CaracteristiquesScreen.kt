@@ -478,37 +478,37 @@ private fun FatigueItem(
     onDemanderAide: (ChampAffichage) -> Unit
 ) {
     val annotatedString = buildAnnotatedString {
-        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFF0000FF))) {
+        withStyle(style = SpanStyle(color = VoyageurColors.NomCaracteristique)) {
             append(stringResource(R.string.seuil_fatigue))
-            append(" ")
+            append("    ") // Espace supplémentaire
         }
-        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFFFF0000))) {
+        withStyle(style = SpanStyle(color = VoyageurColors.ValeurCaracteristique)) {
             append(fatigue.pos1.toString())
         }
-        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFF0000FF))) {
+        withStyle(style = SpanStyle(color = VoyageurColors.NomCaracteristique)) {
             append("/")
         }
-        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFFFF0000))) {
+        withStyle(style = SpanStyle(color = VoyageurColors.ValeurCaracteristique)) {
             append(fatigue.pos2.toString())
         }
-        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFF0000FF))) {
+        withStyle(style = SpanStyle(color = VoyageurColors.NomCaracteristique)) {
             append("/")
         }
-        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFFFF0000))) {
+        withStyle(style = SpanStyle(color = VoyageurColors.ValeurCaracteristique)) {
             append(fatigue.pos3.toString())
             append(" ")
             append(fatigue.pos4.toString())
         }
-        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFF0000FF))) {
+        withStyle(style = SpanStyle(color = VoyageurColors.NomCaracteristique)) {
             append("/")
         }
-        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFFFF0000))) {
+        withStyle(style = SpanStyle(color = VoyageurColors.ValeurCaracteristique)) {
             append(fatigue.pos5.toString())
         }
-        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFF0000FF))) {
+        withStyle(style = SpanStyle(color = VoyageurColors.NomCaracteristique)) {
             append("/")
         }
-        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFFFF0000))) {
+        withStyle(style = SpanStyle(color = VoyageurColors.ValeurCaracteristique)) {
             append(fatigue.pos6.toString())
         }
     }

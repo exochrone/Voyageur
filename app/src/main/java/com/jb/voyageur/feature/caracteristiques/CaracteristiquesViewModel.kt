@@ -13,8 +13,8 @@ import com.jb.voyageur.core.domain.model.Voyageur
 import com.jb.voyageur.core.domain.model.bonusDommages
 import com.jb.voyageur.core.domain.model.derobee
 import com.jb.voyageur.core.domain.model.encombrement
-import com.jb.voyageur.core.domain.model.fatigue
 import com.jb.voyageur.core.domain.model.endurance
+import com.jb.voyageur.core.domain.model.fatigue
 import com.jb.voyageur.core.domain.model.lancer
 import com.jb.voyageur.core.domain.model.melee
 import com.jb.voyageur.core.domain.model.pointsDeVie
