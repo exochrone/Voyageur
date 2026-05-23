@@ -25,7 +25,7 @@ sealed interface ChampAffichage {
     }
 
     enum class Seuil : ChampAffichage {
-        VIE, ENDURANCE, SC, SUST, BONUS_DOM, ENCOMBREMENT
+        VIE, ENDURANCE, SC, SUST, BONUS_DOM, ENCOMBREMENT, FATIGUE
     }
 
     data object Beaute : ChampAffichage

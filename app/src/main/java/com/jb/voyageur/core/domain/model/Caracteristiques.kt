@@ -39,6 +39,29 @@ val Caracteristiques.sust: Int get() = sustentation
 val Caracteristiques.sc: Int get() = seuilConstitution
 val Caracteristiques.bonusDom: Int get() = bonusDommages
 
+data class Fatigue(
+    val pos1: Int, val pos2: Int, val pos3: Int,
+    val pos4: Int, val pos5: Int, val pos6: Int
+)
+
+val Caracteristiques.fatigue: Fatigue get() {
+    val e = endurance
+    val c = e / 6
+    val r = e % 6
+    val p1 = c
+    var p2 = c
+    var p3 = c
+    var p4 = c
+    var p5 = c
+    var p6 = c
+    if (r >= 1) p6++
+    if (r >= 2) p3++
+    if (r >= 3) p5++
+    if (r >= 4) p2++
+    if (r >= 5) p4++
+    return Fatigue(p1, p2, p3, p4, p5, p6)
+}
+
 val Caracteristiques.pointsTotal: Int get() =
     taille + apparence + constitution + force + agilite + dexterite +
     vue + ouie + odoGout + volonte + intellect + empathie + reve + chance

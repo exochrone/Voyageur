@@ -43,6 +43,7 @@ class AideCaracteristiqueProvider @Inject constructor(
             ChampAffichage.Seuil.SUST -> R.string.seuil_sust
             ChampAffichage.Seuil.BONUS_DOM -> R.string.seuil_bonus_dom
             ChampAffichage.Seuil.ENCOMBREMENT -> R.string.seuil_encombrement
+            ChampAffichage.Seuil.FATIGUE -> R.string.seuil_fatigue
                 
             ChampAffichage.Beaute -> R.string.aide_beaute_titre
             is ChampAffichage.Heure -> R.string.heure_naissance

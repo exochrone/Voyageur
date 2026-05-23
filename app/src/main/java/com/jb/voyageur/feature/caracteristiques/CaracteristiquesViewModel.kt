@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jb.voyageur.R
 import com.jb.voyageur.core.domain.model.Caracteristiques
+import com.jb.voyageur.core.domain.model.Fatigue
 import com.jb.voyageur.core.domain.model.HeureNaissance
 import com.jb.voyageur.core.domain.model.Lateralite
 import com.jb.voyageur.core.domain.model.Sexe
@@ -12,6 +13,7 @@ import com.jb.voyageur.core.domain.model.Voyageur
 import com.jb.voyageur.core.domain.model.bonusDommages
 import com.jb.voyageur.core.domain.model.derobee
 import com.jb.voyageur.core.domain.model.encombrement
+import com.jb.voyageur.core.domain.model.fatigue
 import com.jb.voyageur.core.domain.model.endurance
 import com.jb.voyageur.core.domain.model.lancer
 import com.jb.voyageur.core.domain.model.melee
@@ -215,6 +217,7 @@ sealed interface CaracteristiquesUiState {
         val sust: Int,
         val bonusDom: Int,
         val encombrement: Float,
+        val fatigue: Fatigue,
         val forceMax: Int
     ) : CaracteristiquesUiState
 }
@@ -258,6 +261,7 @@ private fun Voyageur.toCaracteristiquesUiState(): CaracteristiquesUiState.Succes
         sust = caracteristiques.sustentation,
         bonusDom = caracteristiques.bonusDommages,
         encombrement = caracteristiques.encombrement,
+        fatigue = caracteristiques.fatigue,
         forceMax = (caracteristiques.taille + 4).coerceAtMost(15)
     )
 }

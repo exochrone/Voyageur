@@ -14,13 +14,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jb.voyageur.R
+import com.jb.voyageur.core.domain.model.Fatigue
 import com.jb.voyageur.core.domain.usecase.ChampCaracteristique
 import com.jb.voyageur.core.domain.usecase.ChampDescription
 import com.jb.voyageur.core.ui.composable.BarreNavigationEcran
@@ -349,6 +353,7 @@ fun CaracteristiquesListe(
                     Box(Modifier.weight(1f)) { ThresholdItem(ChampAffichage.Seuil.BONUS_DOM, domText, onDemanderAide) }
                     Box(Modifier.weight(1f)) { ThresholdItem(ChampAffichage.Seuil.ENCOMBREMENT, String.format("%.1f", uiState.encombrement), onDemanderAide) }
                 }
+                FatigueItem(uiState.fatigue, onDemanderAide)
             }
         }
     }
@@ -452,6 +457,7 @@ private fun ThresholdItem(
         ChampAffichage.Seuil.SUST -> R.string.seuil_sust
         ChampAffichage.Seuil.BONUS_DOM -> R.string.seuil_bonus_dom
         ChampAffichage.Seuil.ENCOMBREMENT -> R.string.seuil_encombrement
+        ChampAffichage.Seuil.FATIGUE -> R.string.seuil_fatigue
     }
 
     Row(
@@ -463,6 +469,63 @@ private fun ThresholdItem(
     ) {
         Text(text = stringResource(labelRes), fontFamily = FontFamily.Serif, fontSize = 16.sp, color = VoyageurColors.NomCaracteristique)
         Text(text = valeur.toString(), fontFamily = FontFamily.Serif, fontSize = 18.sp, fontWeight = FontWeight.Normal, color = VoyageurColors.ValeurCaracteristique)
+    }
+}
+
+@Composable
+private fun FatigueItem(
+    fatigue: Fatigue,
+    onDemanderAide: (ChampAffichage) -> Unit
+) {
+    val annotatedString = buildAnnotatedString {
+        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFF0000FF))) {
+            append(stringResource(R.string.seuil_fatigue))
+            append(" ")
+        }
+        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFFFF0000))) {
+            append(fatigue.pos1.toString())
+        }
+        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFF0000FF))) {
+            append("/")
+        }
+        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFFFF0000))) {
+            append(fatigue.pos2.toString())
+        }
+        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFF0000FF))) {
+            append("/")
+        }
+        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFFFF0000))) {
+            append(fatigue.pos3.toString())
+            append(" ")
+            append(fatigue.pos4.toString())
+        }
+        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFF0000FF))) {
+            append("/")
+        }
+        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFFFF0000))) {
+            append(fatigue.pos5.toString())
+        }
+        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFF0000FF))) {
+            append("/")
+        }
+        withStyle(style = SpanStyle(color = androidx.compose.ui.graphics.Color(0xFFFF0000))) {
+            append(fatigue.pos6.toString())
+        }
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onDemanderAide(ChampAffichage.Seuil.FATIGUE) }
+            .padding(vertical = 2.dp, horizontal = 8.dp),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Text(
+            text = annotatedString,
+            fontFamily = FontFamily.Serif,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Normal
+        )
     }
 }
 
