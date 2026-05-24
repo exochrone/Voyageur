@@ -9,13 +9,15 @@ import com.jb.voyageur.core.domain.repository.VoyageurRepository
 import com.jb.voyageur.core.domain.usecase.*
 import com.jb.voyageur.core.ui.helper.AideCompetenceProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class CompetencesViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val voyageurRepository: VoyageurRepository,
     private val sortRepository: SortRepository,
     private val modifierCompetenceUseCase: ModifierCompetenceUseCase,
@@ -24,12 +26,16 @@ class CompetencesViewModel @Inject constructor(
     val aideCompetenceProvider: AideCompetenceProvider
 ) : ViewModel() {
 
-    private val voyageurId: Long = savedStateHandle["voyageurId"] ?: 0L
+    private val voyageurIdFlow: StateFlow<Long> = savedStateHandle.getStateFlow("voyageurId", 0L)
+    private val voyageurId: Long get() = voyageurIdFlow.value
 
-    val uiState: StateFlow<CompetencesUiState> = voyageurRepository
-        .observerVoyageur(voyageurId)
-        .filterNotNull()
-        .map { voyageur -> voyageur.toCompetencesUiState() }
+    val uiState: StateFlow<CompetencesUiState> = voyageurIdFlow.flatMapLatest { id ->
+        voyageurRepository.observerVoyageur(id)
+    }
+        .map { voyageur -> 
+            if (voyageur == null) CompetencesUiState.Error
+            else voyageur.toCompetencesUiState() 
+        }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
@@ -516,6 +522,7 @@ class CompetencesViewModel @Inject constructor(
 
 sealed interface CompetencesUiState {
     data object Loading : CompetencesUiState
+    data object Error : CompetencesUiState
     data class Success(
         val colonnes: List<ColonneCompetences>,
         val pointsRestants: Int,

@@ -51,6 +51,11 @@ fun SortsScreen(
                     CircularProgressIndicator(color = VoyageurColors.NomCaracteristique)
                 }
             }
+            SortsUiState.Error -> {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(text = "Erreur de chargement...", fontFamily = FontFamily.Serif)
+                }
+            }
             is SortsUiState.Success -> {
                 SortsContent(
                     state = state,

@@ -67,6 +67,11 @@ fun CompetencesScreen(
                     CircularProgressIndicator(color = VoyageurColors.NomCaracteristique)
                 }
             }
+            CompetencesUiState.Error -> {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(text = "Erreur de chargement...", fontFamily = FontFamily.Serif)
+                }
+            }
             is CompetencesUiState.Success -> {
                 CompetencesContent(
                     uiState = state,

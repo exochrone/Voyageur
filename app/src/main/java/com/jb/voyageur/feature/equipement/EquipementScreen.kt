@@ -49,6 +49,11 @@ fun EquipementScreen(
                     CircularProgressIndicator(color = VoyageurColors.NomCaracteristique)
                 }
             }
+            EquipementUiState.Error -> {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(text = "Erreur de chargement...", fontFamily = FontFamily.Serif)
+                }
+            }
             is EquipementUiState.Success -> {
                 EquipementContent(
                     uiState        = state,

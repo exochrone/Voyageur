@@ -11,29 +11,35 @@ import com.jb.voyageur.core.domain.usecase.AcheterObjetUseCase
 import com.jb.voyageur.core.domain.usecase.RembourserObjetUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class EquipementViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val voyageurRepository: VoyageurRepository,
     private val acheterObjetUseCase: AcheterObjetUseCase,
     private val rembourserObjetUseCase: RembourserObjetUseCase,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
-    private val voyageurId: Long = savedStateHandle["voyageurId"] ?: 0L
+    private val voyageurIdFlow: StateFlow<Long> = savedStateHandle.getStateFlow("voyageurId", 0L)
+    private val voyageurId: Long get() = voyageurIdFlow.value
 
     private val catalogue: List<CategorieEquipement> by lazy {
         CatalogueEquipement.charger(context.assets)
     }
 
-    val uiState: StateFlow<EquipementUiState> = voyageurRepository
-        .observerVoyageur(voyageurId)
-        .filterNotNull()
-        .map { voyageur -> voyageur.toEquipementUiState() }
+    val uiState: StateFlow<EquipementUiState> = voyageurIdFlow.flatMapLatest { id ->
+        voyageurRepository.observerVoyageur(id)
+    }
+        .map { voyageur -> 
+            if (voyageur == null) EquipementUiState.Error
+            else voyageur.toEquipementUiState() 
+        }
         .stateIn(
             scope        = viewModelScope,
             started      = SharingStarted.WhileSubscribed(5_000),
@@ -101,6 +107,7 @@ class EquipementViewModel @Inject constructor(
 
 sealed interface EquipementUiState {
     data object Loading : EquipementUiState
+    data object Error : EquipementUiState
     data class Success(
         val colonnePossedes:   ColonneEquipement.Possedes,
         val colonnesCatalogue: List<ColonneEquipement.Catalogue>,

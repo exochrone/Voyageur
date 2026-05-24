@@ -46,6 +46,12 @@ fun ArchetypeScreen(
                     CircularProgressIndicator(color = VoyageurColors.NomCaracteristique)
                 }
             }
+            ArchetypeUiState.Error -> {
+                // La redirection est gérée par le MainScreen via MainViewModel
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(text = "Erreur de chargement...", fontFamily = FontFamily.Serif)
+                }
+            }
             is ArchetypeUiState.Success -> {
                 ArchetypeContent(
                     uiState             = state,

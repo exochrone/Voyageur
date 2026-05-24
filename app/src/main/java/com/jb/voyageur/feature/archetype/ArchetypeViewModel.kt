@@ -8,6 +8,7 @@ import com.jb.voyageur.core.domain.model.Voyageur
 import com.jb.voyageur.core.domain.repository.VoyageurRepository
 import com.jb.voyageur.core.domain.usecase.ModifierArchetypeUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -15,17 +16,20 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class ArchetypeViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val voyageurRepository: VoyageurRepository,
     private val modifierArchetypeUseCase: ModifierArchetypeUseCase
 ) : ViewModel() {
 
-    private val voyageurId: Long = savedStateHandle["voyageurId"] ?: 0L
+    private val voyageurIdFlow: StateFlow<Long> = savedStateHandle.getStateFlow("voyageurId", 0L)
+    private val voyageurId: Long get() = voyageurIdFlow.value
 
     // Niveau sélectionné dans la colonne gauche — initialisé à 11
     private val _niveauSelectionne = MutableStateFlow(11)
@@ -35,10 +39,16 @@ class ArchetypeViewModel @Inject constructor(
     val errorDialog: StateFlow<String?> = _errorDialog.asStateFlow()
 
     val uiState: StateFlow<ArchetypeUiState> = combine(
-        voyageurRepository.observerVoyageur(voyageurId).filterNotNull(),
+        voyageurIdFlow.flatMapLatest { id ->
+            voyageurRepository.observerVoyageur(id)
+        },
         _niveauSelectionne
     ) { voyageur, niveauSelectionne ->
-        voyageur.toArchetypeUiState(niveauSelectionne)
+        if (voyageur == null) {
+            ArchetypeUiState.Error
+        } else {
+            voyageur.toArchetypeUiState(niveauSelectionne)
+        }
     }.stateIn(
         scope        = viewModelScope,
         started      = SharingStarted.WhileSubscribed(5_000),
@@ -217,6 +227,7 @@ private fun calcQuantitesRestantes(archetype: Archetype): Map<Int, Int> {
 
 sealed interface ArchetypeUiState {
     data object Loading : ArchetypeUiState
+    data object Error : ArchetypeUiState
     data class Success(
         val colonneGauche:        List<NiveauItem>,
         val colonneDroite:        List<CategorieArchetype>,

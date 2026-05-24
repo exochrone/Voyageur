@@ -79,6 +79,11 @@ fun CaracteristiquesScreen(
                 CircularProgressIndicator(color = VoyageurColors.NomCaracteristique)
             }
         }
+        CaracteristiquesUiState.Error -> {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(text = "Erreur de chargement...", fontFamily = FontFamily.Serif)
+            }
+        }
         is CaracteristiquesUiState.Success -> {
             CaracteristiquesContent(
                 uiState = state,

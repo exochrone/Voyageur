@@ -70,9 +70,16 @@ fun MainScreen(
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     val voyageurNom by viewModel.voyageurNom.collectAsStateWithLifecycle()
+    val isVoyageurValide by viewModel.isVoyageurValide.collectAsStateWithLifecycle()
     val isSpellMenuEnabled by viewModel.isSpellMenuEnabled.collectAsStateWithLifecycle()
     val pdfExportState by viewModel.pdfExportState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+
+    LaunchedEffect(isVoyageurValide) {
+        if (isVoyageurValide == false) {
+            onBackToAccueil()
+        }
+    }
 
     var showRetourConfirmation by remember { mutableStateOf(false) }
 

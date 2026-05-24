@@ -8,27 +8,33 @@ import com.jb.voyageur.R
 import com.jb.voyageur.core.domain.repository.SortRepository
 import com.jb.voyageur.core.domain.repository.VoyageurRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class SortsViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val voyageurRepository: VoyageurRepository,
     private val sortRepository: SortRepository
 ) : ViewModel() {
 
-    private val voyageurId: Long = savedStateHandle["voyageurId"] ?: 0L
+    private val voyageurIdFlow: StateFlow<Long> = savedStateHandle.getStateFlow("voyageurId", 0L)
+    private val voyageurId: Long get() = voyageurIdFlow.value
 
-    private val _voyageur = voyageurRepository.observerVoyageur(voyageurId)
-        .filterNotNull()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+    private val _voyageur = voyageurIdFlow.flatMapLatest { id ->
+        voyageurRepository.observerVoyageur(id)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     val uiState: StateFlow<SortsUiState> = _voyageur
         .map { voyageur ->
-            if (voyageur == null) SortsUiState.Loading
-            else calculerUiState(voyageur)
+            when {
+                voyageur == null && _voyageur.value == null && voyageurId == 0L -> SortsUiState.Loading
+                voyageur == null -> SortsUiState.Error
+                else -> calculerUiState(voyageur)
+            }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SortsUiState.Loading)
 
@@ -112,6 +118,7 @@ class SortsViewModel @Inject constructor(
 
 sealed interface SortsUiState {
     data object Loading : SortsUiState
+    data object Error : SortsUiState
     data class Success(
         val colonnes: List<SortsColonne>,
         val pointsSortsUtilises: Int,

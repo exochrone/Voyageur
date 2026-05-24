@@ -34,21 +34,24 @@ import com.jb.voyageur.core.domain.usecase.ModifierLateraliteUseCase
 import com.jb.voyageur.core.domain.usecase.MettreAJourPhysiqueUseCase
 import com.jb.voyageur.core.ui.helper.AideCaracteristiqueProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filterIsInstance
-import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class CaracteristiquesViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val modifierCaracteristiqueUseCase: ModifierCaracteristiqueUseCase,
     private val modifierBeauteUseCase: ModifierBeauteUseCase,
     private val modifierDescriptionUseCase: ModifierDescriptionUseCase,
@@ -60,12 +63,16 @@ class CaracteristiquesViewModel @Inject constructor(
     val aideCaracteristiqueProvider: AideCaracteristiqueProvider
 ) : ViewModel() {
 
-    private val voyageurId: Long = savedStateHandle["voyageurId"] ?: 0L
+    private val voyageurIdFlow: StateFlow<Long> = savedStateHandle.getStateFlow("voyageurId", 0L)
+    private val voyageurId: Long get() = voyageurIdFlow.value
 
-    val uiState: StateFlow<CaracteristiquesUiState> = voyageurRepository
-        .observerVoyageur(voyageurId)
-        .filterNotNull()
-        .map { voyageur -> voyageur.toCaracteristiquesUiState() }
+    val uiState: StateFlow<CaracteristiquesUiState> = voyageurIdFlow.flatMapLatest { id ->
+        voyageurRepository.observerVoyageur(id)
+    }
+        .map { voyageur -> 
+            if (voyageur == null) CaracteristiquesUiState.Error
+            else voyageur.toCaracteristiquesUiState() 
+        }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
@@ -191,6 +198,7 @@ class CaracteristiquesViewModel @Inject constructor(
 
 sealed interface CaracteristiquesUiState {
     data object Loading : CaracteristiquesUiState
+    data object Error : CaracteristiquesUiState
     data class Success(
         val nom: String,
         val sexe: Sexe,
