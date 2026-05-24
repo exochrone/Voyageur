@@ -23,7 +23,7 @@ import com.jb.voyageur.core.ui.theme.Luminari
 import com.jb.voyageur.core.ui.theme.VoyageurColors
 
 @Composable
-fun  BarreNavigationEcran(
+fun BarreNavigationEcran(
     titre: String,
     ecranCourant: EcranCreation,
     afficherSorts: Boolean,

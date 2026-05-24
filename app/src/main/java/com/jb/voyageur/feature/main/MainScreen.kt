@@ -70,6 +70,16 @@ fun String.toEcranCreation(): EcranCreation? = when (this) {
     else                           -> null
 }
 
+private fun isNavigationForward(from: EcranCreation, to: EcranCreation): Boolean {
+    val fromIdx = from.ordinal
+    val toIdx = to.ordinal
+    return when {
+        fromIdx == EcranCreation.entries.lastIndex && toIdx == 0 -> true
+        fromIdx == 0 && toIdx == EcranCreation.entries.lastIndex -> false
+        else -> toIdx > fromIdx
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(
@@ -327,44 +337,25 @@ fun MainScreen(
                 startDestination = NavItem.Caracteristiques.route,
                 modifier = Modifier.padding(innerPadding),
                 enterTransition = {
-                    val initial = initialState.destination.route?.toEcranCreation()
-                    val target = targetState.destination.route?.toEcranCreation()
-                    if (initial != null && target != null) {
-                        val initialIdx = initial.ordinal
-                        val targetIdx = target.ordinal
-                        
-                        // Détection de la direction en prenant en compte la circularité (0 <-> 4)
-                        val isForward = when {
-                            initialIdx == 4 && targetIdx == 0 -> true  // Saut Archétype -> Caractéristiques
-                            initialIdx == 0 && targetIdx == 4 -> false // Saut Caractéristiques -> Archétype
-                            else -> targetIdx > initialIdx
-                        }
-                        
-                        if (isForward) {
-                            slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Left, animationSpec = tween(400))
-                        } else {
-                            slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Right, animationSpec = tween(400))
-                        }
+                    val from = initialState.destination.route?.toEcranCreation()
+                    val to = targetState.destination.route?.toEcranCreation()
+                    if (from != null && to != null) {
+                        val dir = if (isNavigationForward(from, to))
+                            AnimatedContentTransitionScope.SlideDirection.Left
+                        else
+                            AnimatedContentTransitionScope.SlideDirection.Right
+                        slideIntoContainer(dir, animationSpec = tween(400))
                     } else fadeIn(animationSpec = tween(400))
                 },
                 exitTransition = {
-                    val initial = initialState.destination.route?.toEcranCreation()
-                    val target = targetState.destination.route?.toEcranCreation()
-                    if (initial != null && target != null) {
-                        val initialIdx = initial.ordinal
-                        val targetIdx = target.ordinal
-                        
-                        val isForward = when {
-                            initialIdx == 4 && targetIdx == 0 -> true
-                            initialIdx == 0 && targetIdx == 4 -> false
-                            else -> targetIdx > initialIdx
-                        }
-                        
-                        if (isForward) {
-                            slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Left, animationSpec = tween(400))
-                        } else {
-                            slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Right, animationSpec = tween(400))
-                        }
+                    val from = initialState.destination.route?.toEcranCreation()
+                    val to = targetState.destination.route?.toEcranCreation()
+                    if (from != null && to != null) {
+                        val dir = if (isNavigationForward(from, to))
+                            AnimatedContentTransitionScope.SlideDirection.Left
+                        else
+                            AnimatedContentTransitionScope.SlideDirection.Right
+                        slideOutOfContainer(dir, animationSpec = tween(400))
                     } else fadeOut(animationSpec = tween(400))
                 }
             ) {
