@@ -33,7 +33,7 @@ fun AideScreen() {
         }
     }
 
-    ParcheminBackground(modifier = Modifier.fillMaxSize()) {
+    ParcheminBackground(modifier = Modifier.fillMaxSize(), scrollable = true) {
         if (markdownContent == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = VoyageurColors.NomCaracteristique)
@@ -42,7 +42,6 @@ fun AideScreen() {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
                     .padding(16.dp)
                     .padding(bottom = 32.dp)
             ) {

@@ -37,7 +37,7 @@ fun SauvegardeScreen(
         }
     }
 
-    ParcheminBackground(modifier = Modifier.fillMaxSize()) {
+    ParcheminBackground(modifier = Modifier.fillMaxSize(), scrollable = true) {
         Column(
             modifier = Modifier
                 .fillMaxSize()

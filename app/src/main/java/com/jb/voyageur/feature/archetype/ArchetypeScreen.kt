@@ -4,6 +4,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -100,6 +102,7 @@ fun ArchetypeContent(
                 modifier = Modifier
                     .weight(0.25f)
                     .fillMaxHeight()
+                    .verticalScroll(rememberScrollState())
                     .padding(top = 8.dp, start = 8.dp, end = 4.dp)
             ) {
                 // En-têtes

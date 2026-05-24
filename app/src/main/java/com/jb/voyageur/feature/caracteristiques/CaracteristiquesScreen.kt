@@ -5,6 +5,8 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
@@ -540,7 +542,11 @@ fun ZoneAide(
     provider: AideCaracteristiqueProvider,
     modifier: Modifier = Modifier
 ) {
-    Column(modifier.padding(16.dp)) {
+    Column(
+        modifier
+            .padding(16.dp)
+            .verticalScroll(rememberScrollState())
+    ) {
         if (champAide != null) {
             val context = LocalContext.current
             val aide = remember(champAide) {

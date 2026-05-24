@@ -74,7 +74,7 @@ fun AccueilContent(
     onCreerVoyageur: () -> Unit,
     onOuvrirFiche: () -> Unit
 ) {
-    ParcheminBackground {
+    ParcheminBackground(scrollable = true) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
