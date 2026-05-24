@@ -8,9 +8,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
-import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,10 +32,10 @@ import com.jb.voyageur.core.ui.composable.CaracteristiqueRow
 import com.jb.voyageur.core.ui.composable.ParcheminBackground
 import com.jb.voyageur.core.ui.helper.AideCaracteristiqueProvider
 import com.jb.voyageur.core.ui.navigation.EcranCreation
+import com.jb.voyageur.core.ui.theme.LocalWindowWidthSizeClass
 import com.jb.voyageur.core.ui.theme.VoyageurColors
 import com.jb.voyageur.feature.caracteristiques.composable.SectionDescription
 
-@OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
 @Composable
 fun CaracteristiquesScreen(
     voyageurId: Long,
@@ -50,8 +48,7 @@ fun CaracteristiquesScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val aideActive by viewModel.aideActive.collectAsStateWithLifecycle()
     val confirmationHautRevant by viewModel.confirmationHautRevant.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    val windowSizeClass = calculateWindowSizeClass(context as android.app.Activity)
+    val widthSizeClass = LocalWindowWidthSizeClass.current
 
     confirmationHautRevant?.let { conf ->
         val displayedName = when (val na = conf.nomAffichage) {
@@ -90,7 +87,7 @@ fun CaracteristiquesScreen(
             CaracteristiquesContent(
                 uiState = state,
                 aideActive = aideActive,
-                windowWidthSizeClass = windowSizeClass.widthSizeClass,
+                windowWidthSizeClass = widthSizeClass,
                 onNaviguerVers = onNaviguerVers,
                 provider = viewModel.aideCaracteristiqueProvider,
                 onCaracteristiqueChange = viewModel::onCaracteristiqueChange,

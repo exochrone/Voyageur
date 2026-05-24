@@ -76,8 +76,16 @@ class ArchetypeViewModel @Inject constructor(
             } else if (!voyageur.archetype.estComplet()) {
                 // Attribution (uniquement si non complet)
                 val niveauAAttribuer = _niveauSelectionne.value
+                val niveauActuelTappee = getNiveauActuel(voyageur, keyCompetence)
 
-                // Vérifier si cette action va compléter l'archétype
+                // 1. Vérification immédiate : la compétence ne peut pas recevoir un niveau < à son niveau actuel
+                if (niveauActuelTappee > niveauAAttribuer) {
+                    val nomAffiche = if (keyCompetence.startsWith("CUSTOM:")) keyCompetence.substringAfterLast(":") else keyCompetence
+                    _errorDialog.value = "La compétence $nomAffiche est à +$niveauActuelTappee sur votre fiche. Vous ne pouvez pas lui attribuer un niveau d'archétype de +$niveauAAttribuer. Sélectionnez un niveau de +$niveauActuelTappee ou plus."
+                    return@launch
+                }
+
+                // 2. Vérifier si cette action va compléter l'archétype
                 val totalAttribuePourComplet = Archetype.NIVEAUX_DISPONIBLES
                     .filterKeys { it > 0 }
                     .values.sum()  // = 56
@@ -97,7 +105,7 @@ class ArchetypeViewModel @Inject constructor(
                         val niveauActuel = getNiveauActuel(voyageur, remKey)
                         if (niveauActuel > 0) {
                             val nomAffiche = if (remKey.startsWith("CUSTOM:")) remKey.substringAfterLast(":") else remKey
-                            _errorDialog.value = "Impossible de mettre un niveau d'archétype de 0 en $nomAffiche car cette compétence est à +$niveauActuel. Son niveau d'archétype doit être égal ou supérieur à +$niveauActuel."
+                            _errorDialog.value = "Impossible de terminer l'archétype : la compétence '$nomAffiche' est à +$niveauActuel sur votre fiche et n'a pas reçu de niveau d'archétype. Elle recevrait 0 par défaut, ce qui est insuffisant. Attribuez-lui d'abord un niveau (sélectionnez +$niveauActuel ou plus dans la colonne de gauche)."
                             return@launch
                         }
                     }

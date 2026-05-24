@@ -372,7 +372,7 @@ fun CompetencesContent(
                                     onAideRequise = { onAideRequise(item.competence.nom) },
                                     onDragEnd = onDragEnd,
                                     onAtBorneChange = { isAtBorne -> onAtBorneChange(item, isAtBorne) },
-                                    isForceRed = item.competence.nom in highlightedSkills || item.depasseArchetype,
+                                    isForceRed = item.competence.nom in highlightedSkills,
                                     isVerrouille = item.estVerrouilleParSorts,
                                     isCustom = item.isCustom,
                                     onCustomNameClick = { onManageCustom(item) },

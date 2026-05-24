@@ -36,6 +36,10 @@ val LocalVoyageurMargins = staticCompositionLocalOf {
     VoyageurMargins(horizontal = 0.dp, vertical = 0.dp)
 }
 
+val LocalWindowWidthSizeClass = staticCompositionLocalOf {
+    WindowWidthSizeClass.Compact
+}
+
 private val DarkColorScheme = darkColorScheme(
     primary = Purple80,
     secondary = PurpleGrey80,
@@ -94,7 +98,8 @@ fun VoyageurTheme(
     CompositionLocalProvider(
         LocalBackgroundImageUri provides uri,
         LocalDensity provides customDensity,
-        LocalVoyageurMargins provides margins
+        LocalVoyageurMargins provides margins,
+        LocalWindowWidthSizeClass provides windowSizeClass
     ) {
         MaterialTheme(
             colorScheme = colorScheme,

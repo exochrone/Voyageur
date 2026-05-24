@@ -3,14 +3,16 @@ package com.jb.voyageur.feature.main
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
-import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
-import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,6 +40,7 @@ import androidx.navigation.navArgument
 import com.jb.voyageur.R
 import com.jb.voyageur.core.ui.composable.BarreNavigationEcran
 import com.jb.voyageur.core.ui.navigation.EcranCreation
+import com.jb.voyageur.core.ui.theme.LocalWindowWidthSizeClass
 import com.jb.voyageur.core.ui.theme.Luminari
 import com.jb.voyageur.feature.aide.AideScreen
 import com.jb.voyageur.feature.sauvegarde.SauvegardeScreen
@@ -58,7 +61,16 @@ fun EcranCreation.toRoute(): String = when (this) {
     EcranCreation.ARCHETYPE        -> NavItem.Archetype.route
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3WindowSizeClassApi::class)
+fun String.toEcranCreation(): EcranCreation? = when (this) {
+    NavItem.Caracteristiques.route -> EcranCreation.CARACTERISTIQUES
+    NavItem.Competences.route      -> EcranCreation.COMPETENCES
+    NavItem.Sorts.route            -> EcranCreation.SORTS
+    NavItem.Equipement.route       -> EcranCreation.EQUIPEMENT
+    NavItem.Archetype.route        -> EcranCreation.ARCHETYPE
+    else                           -> null
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(
     voyageurId: Long,
@@ -77,9 +89,9 @@ fun MainScreen(
     val isSpellMenuEnabled by viewModel.isSpellMenuEnabled.collectAsStateWithLifecycle()
     val pdfExportState by viewModel.pdfExportState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val windowSizeClass = calculateWindowSizeClass(context as android.app.Activity)
+    val widthSizeClass = LocalWindowWidthSizeClass.current
 
-    val drawerWidth = when (windowSizeClass.widthSizeClass) {
+    val drawerWidth = when (widthSizeClass) {
         WindowWidthSizeClass.Expanded -> 320.dp
         WindowWidthSizeClass.Medium -> 300.dp
         else -> 240.dp
@@ -313,7 +325,48 @@ fun MainScreen(
             NavHost(
                 navController = navController,
                 startDestination = NavItem.Caracteristiques.route,
-                modifier = Modifier.padding(innerPadding)
+                modifier = Modifier.padding(innerPadding),
+                enterTransition = {
+                    val initial = initialState.destination.route?.toEcranCreation()
+                    val target = targetState.destination.route?.toEcranCreation()
+                    if (initial != null && target != null) {
+                        val initialIdx = initial.ordinal
+                        val targetIdx = target.ordinal
+                        
+                        // Détection de la direction en prenant en compte la circularité (0 <-> 4)
+                        val isForward = when {
+                            initialIdx == 4 && targetIdx == 0 -> true  // Saut Archétype -> Caractéristiques
+                            initialIdx == 0 && targetIdx == 4 -> false // Saut Caractéristiques -> Archétype
+                            else -> targetIdx > initialIdx
+                        }
+                        
+                        if (isForward) {
+                            slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Left, animationSpec = tween(400))
+                        } else {
+                            slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Right, animationSpec = tween(400))
+                        }
+                    } else fadeIn(animationSpec = tween(400))
+                },
+                exitTransition = {
+                    val initial = initialState.destination.route?.toEcranCreation()
+                    val target = targetState.destination.route?.toEcranCreation()
+                    if (initial != null && target != null) {
+                        val initialIdx = initial.ordinal
+                        val targetIdx = target.ordinal
+                        
+                        val isForward = when {
+                            initialIdx == 4 && targetIdx == 0 -> true
+                            initialIdx == 0 && targetIdx == 4 -> false
+                            else -> targetIdx > initialIdx
+                        }
+                        
+                        if (isForward) {
+                            slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Left, animationSpec = tween(400))
+                        } else {
+                            slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Right, animationSpec = tween(400))
+                        }
+                    } else fadeOut(animationSpec = tween(400))
+                }
             ) {
                 composable(
                     route = NavItem.Caracteristiques.route,

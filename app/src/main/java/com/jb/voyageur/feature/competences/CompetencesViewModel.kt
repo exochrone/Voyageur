@@ -60,7 +60,7 @@ class CompetencesViewModel @Inject constructor(
             val currentNiveau = voyageur.competences[nom] ?: absoluteBase
             
             // Nouveau contrôle : ne peut pas dépasser le niveau d'archétype
-            val niveauArchetype = voyageur.archetype.niveaux[nom]
+            val niveauArchetype = voyageur.archetype.niveaux[nom] ?: if (voyageur.archetype.estComplet()) 0 else null
             if (niveauArchetype != null && niveauCible > niveauArchetype) {
                 // Bloqué par l'archétype
                 return@launch
@@ -129,6 +129,12 @@ class CompetencesViewModel @Inject constructor(
             val voyageur = voyageurRepository.charger(voyageurId) ?: return@launch
             val tronc = if (nomTronc == "TroncCorps") voyageur.troncCorps else voyageur.troncArmes
             val currentNiveau = tronc.niveauPour(membre)
+
+            // Nouveau contrôle : ne peut pas dépasser le niveau d'archétype
+            val niveauArchetype = voyageur.archetype.niveaux[membre] ?: if (voyageur.archetype.estComplet()) 0 else null
+            if (niveauArchetype != null && niveauCible > niveauArchetype) {
+                return@launch
+            }
 
             if (niveauCible > currentNiveau) {
                 val coutNiveauSuivant = CoutCompetence.coutUnNiveau(niveauCible)
@@ -308,15 +314,17 @@ class CompetencesViewModel @Inject constructor(
             if (existingKey != null) {
                 val nom = existingKey.substringAfter(customKeyPrefix)
                 val niveau = voyageur.competences[existingKey] ?: famille.base
-                val niveauArchetype = voyageur.archetype.niveaux[existingKey]
+                val niveauArchetype = voyageur.archetype.niveaux[existingKey] ?: if (voyageur.archetype.estComplet()) 0 else null
+                val borneSup = if (niveauArchetype != null) minOf(3, niveauArchetype) else 3
                 items.add(CompetenceUiItem.Individuelle(
                     competence = Competence(nom, famille),
                     niveauActuel = niveau,
                     coutCumule = CoutCompetence.coutCumule(famille.base, niveau),
+                    borneSup = borneSup,
                     isCustom = true,
                     customKey = existingKey,
                     niveauArchetype = niveauArchetype,
-                    depasseArchetype = niveauArchetype != null && niveau > niveauArchetype
+                    depasseArchetype = niveauArchetype != null && niveau >= niveauArchetype
                 ))
             } else {
                 items.add(CompetenceUiItem.Placeholder(famille, i))
@@ -348,7 +356,7 @@ class CompetencesViewModel @Inject constructor(
             val autreMembresSupZero = troncMembresSupZero(corps, nom)
             val borneInf = if (autreMembresSupZero.isNotEmpty()) 0 else corps.niveauBase
             
-            val niveauArchetype = voyageur.archetype.niveaux[nom]
+            val niveauArchetype = voyageur.archetype.niveaux[nom] ?: if (voyageur.archetype.estComplet()) 0 else null
             val borneSup = if (niveauArchetype != null) minOf(3, niveauArchetype) else 3
 
             items.add(CompetenceUiItem.Individuelle(
@@ -360,7 +368,7 @@ class CompetencesViewModel @Inject constructor(
                 appartientAuTronc = "TroncCorps",
                 estPremierDuTronc = index == 0,
                 niveauArchetype = niveauArchetype,
-                depasseArchetype = niveauArchetype != null && niveau > niveauArchetype
+                depasseArchetype = niveauArchetype != null && niveau >= niveauArchetype
             ))
         }
 
@@ -383,7 +391,7 @@ class CompetencesViewModel @Inject constructor(
             val autreMembresSupZero = troncMembresSupZero(armes, nom)
             val borneInf = if (autreMembresSupZero.isNotEmpty()) 0 else armes.niveauBase
 
-            val niveauArchetype = voyageur.archetype.niveaux[nom]
+            val niveauArchetype = voyageur.archetype.niveaux[nom] ?: if (voyageur.archetype.estComplet()) 0 else null
             val borneSup = if (niveauArchetype != null) minOf(3, niveauArchetype) else 3
 
             items.add(CompetenceUiItem.Individuelle(
@@ -395,7 +403,7 @@ class CompetencesViewModel @Inject constructor(
                 appartientAuTronc = "TroncArmes",
                 estPremierDuTronc = index == 0,
                 niveauArchetype = niveauArchetype,
-                depasseArchetype = niveauArchetype != null && niveau > niveauArchetype
+                depasseArchetype = niveauArchetype != null && niveau >= niveauArchetype
             ))
         }
 
@@ -414,15 +422,17 @@ class CompetencesViewModel @Inject constructor(
             if (existingKey != null) {
                 val nom = existingKey.substringAfter(customKeyPrefix)
                 val niveau = voyageur.competences[existingKey] ?: combatFamille.base
-                val niveauArchetype = voyageur.archetype.niveaux[existingKey]
+                val niveauArchetype = voyageur.archetype.niveaux[existingKey] ?: if (voyageur.archetype.estComplet()) 0 else null
+                val borneSup = if (niveauArchetype != null) minOf(3, niveauArchetype) else 3
                 items.add(CompetenceUiItem.Individuelle(
                     competence = Competence(nom, combatFamille),
                     niveauActuel = niveau,
                     coutCumule = CoutCompetence.coutCumule(combatFamille.base, niveau),
+                    borneSup = borneSup,
                     isCustom = true,
                     customKey = existingKey,
                     niveauArchetype = niveauArchetype,
-                    depasseArchetype = niveauArchetype != null && niveau > niveauArchetype
+                    depasseArchetype = niveauArchetype != null && niveau >= niveauArchetype
                 ))
             } else {
                 items.add(CompetenceUiItem.Placeholder(combatFamille, i))
@@ -463,7 +473,7 @@ class CompetencesViewModel @Inject constructor(
 
     private fun construireItemIndividuel(competence: Competence, voyageur: Voyageur): CompetenceUiItem.Individuelle {
         val niveauActuel = voyageur.competences[competence.nom] ?: competence.niveauBase
-        val niveauArchetype = voyageur.archetype.niveaux[competence.nom]
+        val niveauArchetype = voyageur.archetype.niveaux[competence.nom] ?: if (voyageur.archetype.estComplet()) 0 else null
         val borneSup = if (niveauArchetype != null) minOf(3, niveauArchetype) else 3
         return CompetenceUiItem.Individuelle(
             competence = competence,
@@ -472,14 +482,14 @@ class CompetencesViewModel @Inject constructor(
             borneInf = competence.niveauBase,
             borneSup = borneSup,
             niveauArchetype = niveauArchetype,
-            depasseArchetype = niveauArchetype != null && niveauActuel > niveauArchetype
+            depasseArchetype = niveauArchetype != null && niveauActuel >= niveauArchetype
         )
     }
 
     private fun construireItemSurvieRestreinte(competence: Competence, voyageur: Voyageur): CompetenceUiItem.Individuelle {
         val niveauActuel = voyageur.competences[competence.nom] ?: competence.niveauBase
         val survieExterieur = voyageur.competences["Survie en extérieur"] ?: -8
-        val niveauArchetype = voyageur.archetype.niveaux[competence.nom]
+        val niveauArchetype = voyageur.archetype.niveaux[competence.nom] ?: if (voyageur.archetype.estComplet()) 0 else null
         
         var borneSup = if (survieExterieur >= 0) 3 else survieExterieur
         if (niveauArchetype != null) borneSup = minOf(borneSup, niveauArchetype)
@@ -491,7 +501,7 @@ class CompetencesViewModel @Inject constructor(
             borneInf = competence.niveauBase,
             borneSup = borneSup,
             niveauArchetype = niveauArchetype,
-            depasseArchetype = niveauArchetype != null && niveauActuel > niveauArchetype
+            depasseArchetype = niveauArchetype != null && niveauActuel >= niveauArchetype
         )
     }
 
@@ -504,7 +514,7 @@ class CompetencesViewModel @Inject constructor(
         // Si une survie spécifique est >= 0, l'extérieur est bloqué à 0 minimum.
         // Sinon (toutes < 0), l'extérieur est bloqué au max des survies spécifiques.
         val borneInf = if (maxSpecific >= 0) 0 else maxSpecific
-        val niveauArchetype = voyageur.archetype.niveaux[competence.nom]
+        val niveauArchetype = voyageur.archetype.niveaux[competence.nom] ?: if (voyageur.archetype.estComplet()) 0 else null
         
         val borneSup = if (niveauArchetype != null) minOf(3, niveauArchetype) else 3
 
@@ -515,7 +525,7 @@ class CompetencesViewModel @Inject constructor(
             borneInf = borneInf,
             borneSup = borneSup,
             niveauArchetype = niveauArchetype,
-            depasseArchetype = niveauArchetype != null && niveauActuel > niveauArchetype
+            depasseArchetype = niveauArchetype != null && niveauActuel >= niveauArchetype
         )
     }
 }
