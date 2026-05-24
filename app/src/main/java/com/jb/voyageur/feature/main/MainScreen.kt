@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,7 +58,7 @@ fun EcranCreation.toRoute(): String = when (this) {
     EcranCreation.ARCHETYPE        -> NavItem.Archetype.route
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3WindowSizeClassApi::class)
 @Composable
 fun MainScreen(
     voyageurId: Long,
@@ -74,6 +77,13 @@ fun MainScreen(
     val isSpellMenuEnabled by viewModel.isSpellMenuEnabled.collectAsStateWithLifecycle()
     val pdfExportState by viewModel.pdfExportState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val windowSizeClass = calculateWindowSizeClass(context as android.app.Activity)
+
+    val drawerWidth = when (windowSizeClass.widthSizeClass) {
+        WindowWidthSizeClass.Expanded -> 320.dp
+        WindowWidthSizeClass.Medium -> 300.dp
+        else -> 240.dp
+    }
 
     LaunchedEffect(isVoyageurValide) {
         if (isVoyageurValide == false) {
@@ -150,7 +160,7 @@ fun MainScreen(
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet(
-                modifier = Modifier.width(240.dp),
+                modifier = Modifier.width(drawerWidth),
                 drawerContainerColor = Color(0xFFE6E0D6)
             ) {
                 Column(
