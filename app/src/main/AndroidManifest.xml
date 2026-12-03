@@ -17,6 +17,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.Voyageur"
+            android:screenOrientation="portrait"
             android:enableOnBackInvokedCallback="true"
             tools:targetApi="33">
             <intent-filter>
