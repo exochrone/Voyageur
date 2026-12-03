@@ -30,13 +30,6 @@ fun InfoAideContent(
                 color = VoyageurColors.DialogText
             )
             Spacer(Modifier.height(12.dp))
-            Text(
-                text = description,
-                fontFamily = NotoSerif,
-                fontSize = 16.sp,
-                lineHeight = 22.sp,
-                color = Color.Black
-            )
             mentions.forEach { mention ->
                 val mentionColor = if (mention == "* Niveau d'archétype atteint") VoyageurColors.DialogText else Color.Black
                 Text(
@@ -48,6 +41,16 @@ fun InfoAideContent(
                     color = mentionColor
                 )
             }
+            if (mentions.isNotEmpty()) {
+                Spacer(Modifier.height(8.dp))
+            }
+            Text(
+                text = description,
+                fontFamily = NotoSerif,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                color = Color.Black
+            )
         }
     }
 }
