@@ -181,12 +181,12 @@ fun MainScreen(
     )
 
     val drawerColors = NavigationDrawerItemDefaults.colors(
-        selectedContainerColor = Color(0xFF99958E),
+        selectedContainerColor = VoyageurColors.DialogText,
         unselectedContainerColor = Color.Transparent,
         selectedTextColor = Color.Black,
-        unselectedTextColor = Color.Black,
+        unselectedTextColor = VoyageurColors.DialogText,
         selectedIconColor = Color.Black,
-        unselectedIconColor = Color.Black
+        unselectedIconColor = VoyageurColors.DialogText
     )
 
     ModalNavigationDrawer(
@@ -206,21 +206,24 @@ fun MainScreen(
                         fontFamily = Luminari,
                         fontSize = 40.sp,
                         fontWeight = FontWeight.Bold,
+                        color = VoyageurColors.DialogText,
                         modifier = Modifier.padding(bottom = 24.dp)
                     )
 
                     // Feuilles de personnage
                     characterSheets.forEach { item ->
                         val isEnabled = item != NavItem.Sorts || isSpellMenuEnabled
+                        val isSelected = currentDestination?.hierarchy?.any { it.route == item.route } == true
                         NavigationDrawerItem(
                             label = { 
                                 Text(
                                     text = stringResource(item.labelRes), 
                                     fontFamily = NotoSerif, 
-                                    fontSize = 18.sp
+                                    fontSize = 18.sp,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                 ) 
                             },
-                            selected = currentDestination?.hierarchy?.any { it.route == item.route } == true,
+                            selected = isSelected,
                             onClick = {
                                 if (isEnabled) {
                                     scope.launch { drawerState.close() }
@@ -251,9 +254,10 @@ fun MainScreen(
                     )
 
                     // Sauvegarde
+                    val isSauvegardeSelected = currentRoute == NavItem.Sauvegarde.route
                     NavigationDrawerItem(
-                        label = { Text(stringResource(NavItem.Sauvegarde.labelRes), fontFamily = NotoSerif, fontSize = 18.sp) },
-                        selected = currentRoute == NavItem.Sauvegarde.route,
+                        label = { Text(stringResource(NavItem.Sauvegarde.labelRes), fontFamily = NotoSerif, fontSize = 18.sp, fontWeight = if (isSauvegardeSelected) FontWeight.Bold else FontWeight.Normal) },
+                        selected = isSauvegardeSelected,
                         onClick = {
                             scope.launch { drawerState.close() }
                             navController.navigate(NavItem.Sauvegarde.route) {
@@ -269,9 +273,10 @@ fun MainScreen(
                     Spacer(modifier = Modifier.weight(1f))
 
                     // Aide
+                    val isAideSelected = currentRoute == NavItem.Aide.route
                     NavigationDrawerItem(
-                        label = { Text(stringResource(NavItem.Aide.labelRes), fontFamily = NotoSerif, fontSize = 18.sp) },
-                        selected = currentRoute == NavItem.Aide.route,
+                        label = { Text(stringResource(NavItem.Aide.labelRes), fontFamily = NotoSerif, fontSize = 18.sp, fontWeight = if (isAideSelected) FontWeight.Bold else FontWeight.Normal) },
+                        selected = isAideSelected,
                         onClick = {
                             scope.launch { drawerState.close() }
                             navController.navigate(NavItem.Aide.route) {
