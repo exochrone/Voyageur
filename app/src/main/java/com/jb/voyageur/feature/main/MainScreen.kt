@@ -107,9 +107,9 @@ fun MainScreen(
     val widthSizeClass = LocalWindowWidthSizeClass.current
 
     val drawerWidth = when (widthSizeClass) {
-        WindowWidthSizeClass.Expanded -> 340.dp
-        WindowWidthSizeClass.Medium -> 320.dp
-        else -> 280.dp
+        WindowWidthSizeClass.Expanded -> 320.dp
+        WindowWidthSizeClass.Medium -> 300.dp
+        else -> 250.dp
     }
 
     LaunchedEffect(isVoyageurValide) {
