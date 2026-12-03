@@ -464,19 +464,6 @@ fun CompetencesContent(
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 horizontalAlignment = Alignment.End
             ) {
-                if (uiState.hautRevant) {
-                    Text(
-                        text = stringResource(R.string.sorts_points_sorts, uiState.pointsSortsUtilises),
-                        fontFamily = NotoSerif,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = VoyageurColors.NomCaracteristique,
-                        textAlign = TextAlign.End,
-                        maxLines = 1,
-                        softWrap = false
-                    )
-                }
-
                 val fullText = stringResource(R.string.xp_restants, uiState.pointsRestants)
                 val valueStr = uiState.pointsRestants.toString()
                 val startIndex = fullText.indexOf(valueStr)
@@ -504,11 +491,26 @@ fun CompetencesContent(
                     text = annotatedText,
                     fontFamily = NotoSerif,
                     fontSize = 16.sp,
-                    color = VoyageurColors.NomCaracteristique,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Black,
                     textAlign = TextAlign.End,
                     maxLines = 1,
                     softWrap = false
                 )
+
+                if (uiState.hautRevant) {
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = stringResource(R.string.sorts_points_sorts, uiState.pointsSortsUtilises),
+                        fontFamily = NotoSerif,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Normal,
+                        color = VoyageurColors.NomCaracteristique,
+                        textAlign = TextAlign.End,
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                }
             }
         }
     }
