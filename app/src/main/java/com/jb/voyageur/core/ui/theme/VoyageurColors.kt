@@ -9,4 +9,5 @@ object VoyageurColors {
     val ParcheminVignette = Color(0x40704214)
     val FibreClaire = Color(0xFFD4A853)
     val FibreFoncee = Color(0xFF8B6914)
+    val DialogText = Color(0xFF6A5244)
 }

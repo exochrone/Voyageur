@@ -291,13 +291,11 @@ fun MainScreen(
         Scaffold(
             topBar = {
                 val isSpecialScreen = currentRoute == NavItem.Aide.route || 
-                                    currentRoute == NavItem.Options.route || 
-                                    currentRoute == NavItem.Sauvegarde.route
+                                    currentRoute == NavItem.Options.route
                 val titleText = if (isSpecialScreen) {
                     when (currentRoute) {
                         NavItem.Aide.route -> stringResource(R.string.menu_aide)
                         NavItem.Options.route -> stringResource(R.string.menu_options)
-                        NavItem.Sauvegarde.route -> stringResource(R.string.menu_sauvegarde)
                         else -> ""
                     }
                 } else {
