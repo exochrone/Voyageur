@@ -56,7 +56,7 @@ fun SaisieNumerique(
                     onValider(valeurInitiale)
                 }
             }) {
-                Text(stringResource(R.string.ok))
+                Text(stringResource(R.string.valider))
             }
         },
         dismissButton = {

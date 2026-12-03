@@ -146,7 +146,7 @@ fun CompetencesScreen(
             text = { Text("L'archétype est terminé : impossible de créer une compétence.") },
             confirmButton = {
                 TextButton(onClick = viewModel::effacerAlerteArchetype) {
-                    Text(stringResource(R.string.ok))
+                    Text(stringResource(R.string.valider))
                 }
             }
         )
@@ -257,7 +257,7 @@ fun CompetencesScreen(
             text = { Text(msg) },
             confirmButton = {
                 TextButton(onClick = viewModel::effacerMessageDraconic) {
-                    Text(stringResource(R.string.ok))
+                    Text(stringResource(R.string.valider))
                 }
             }
         )

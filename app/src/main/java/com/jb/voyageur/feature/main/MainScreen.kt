@@ -144,7 +144,7 @@ fun MainScreen(
             text = { Text((pdfExportState as PdfExportState.Error).message) },
             confirmButton = {
                 TextButton(onClick = viewModel::onPdfExportConsumed) {
-                    Text(stringResource(R.string.ok))
+                    Text(stringResource(R.string.valider))
                 }
             }
         )

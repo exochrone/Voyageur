@@ -73,7 +73,7 @@ fun ArchetypeScreen(
             text = { Text(message, fontFamily = NotoSerif) },
             confirmButton = {
                 Button(onClick = viewModel::dismissError) {
-                    Text(stringResource(R.string.ok))
+                    Text(stringResource(R.string.valider))
                 }
             }
         )
