@@ -552,7 +552,7 @@ fun ZoneAide(
             Text(text = aide.titre, fontFamily = FontFamily.Serif, fontSize = 24.sp)
             if (aide.description.isNotEmpty()) {
                 Spacer(Modifier.height(8.dp))
-                Text(text = aide.description, fontFamily = FontFamily.SansSerif, fontSize = 16.sp)
+                Text(text = aide.description, fontFamily = FontFamily.Serif, fontSize = 16.sp)
             }
         } else {
             Text(text = stringResource(R.string.aide_invitation))

@@ -320,7 +320,7 @@ fun ObjetPossedeRow(
 
         Text(
             text = "x${objet.quantite}",
-            fontFamily = FontFamily.SansSerif,
+            fontFamily = FontFamily.Serif,
             fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
             color = Color.Black,
@@ -395,7 +395,7 @@ fun ObjetCatalogueRow(
         if (quantite > 0) {
             Text(
                 text = "x$quantite",
-                fontFamily = FontFamily.SansSerif,
+                fontFamily = FontFamily.Serif,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black,

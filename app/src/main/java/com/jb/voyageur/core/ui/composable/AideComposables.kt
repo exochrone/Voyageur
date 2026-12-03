@@ -27,7 +27,7 @@ fun InfoAideContent(
         Spacer(Modifier.height(12.dp))
         Text(
             text = description,
-            fontFamily = FontFamily.SansSerif,
+            fontFamily = FontFamily.Serif,
             fontSize = 16.sp,
             lineHeight = 22.sp
         )

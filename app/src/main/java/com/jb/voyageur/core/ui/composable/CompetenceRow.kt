@@ -210,7 +210,7 @@ fun CompetenceRow(
         // Points dépensés 15%
         Text(
             text = if (coutCumule > 0) "$coutCumule" else "",
-            fontFamily = FontFamily.Default,
+            fontFamily = FontFamily.Serif,
             fontSize = 10.sp,
             color = Color(0xFF808080),
             textAlign = TextAlign.End,
