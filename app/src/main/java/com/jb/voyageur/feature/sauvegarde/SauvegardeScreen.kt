@@ -21,6 +21,7 @@ import com.jb.voyageur.core.ui.composable.ParcheminBackground
 import com.jb.voyageur.core.ui.theme.VoyageurColors
 import com.jb.voyageur.feature.main.MainViewModel
 import com.jb.voyageur.feature.main.PdfExportState
+import com.jb.voyageur.feature.main.TxtExportState
 
 @Composable
 fun SauvegardeScreen(
@@ -29,6 +30,7 @@ fun SauvegardeScreen(
     val context = LocalContext.current
     val voyageurNom by viewModel.voyageurNom.collectAsStateWithLifecycle()
     val pdfExportState by viewModel.pdfExportState.collectAsStateWithLifecycle()
+    val txtExportState by viewModel.txtExportState.collectAsStateWithLifecycle()
 
     // Launcher pour l'export JSON (.rdd)
     val createJsonLauncher = rememberLauncherForActivityResult(
@@ -36,6 +38,28 @@ fun SauvegardeScreen(
     ) { uri ->
         if (uri != null) {
             viewModel.onSaveJson(context, uri)
+        }
+    }
+
+    // Launcher pour l'export TXT (.txt)
+    val createTxtLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/plain")
+    ) { uri ->
+        if (uri != null && txtExportState is TxtExportState.Success) {
+            try {
+                context.contentResolver.openOutputStream(uri)?.use { os ->
+                    os.write((txtExportState as TxtExportState.Success).data.toByteArray(Charsets.UTF_8))
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            viewModel.onTxtExportConsumed()
+        }
+    }
+
+    LaunchedEffect(txtExportState) {
+        if (txtExportState is TxtExportState.Success) {
+            createTxtLauncher.launch((txtExportState as TxtExportState.Success).fileName)
         }
     }
 
@@ -99,8 +123,8 @@ fun SauvegardeScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             Button(
-                onClick = { /* Export TXT - Phase 4 */ },
-                enabled = false,
+                onClick = { viewModel.onExportTxt() },
+                enabled = true,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(96.dp),
@@ -121,7 +145,7 @@ fun SauvegardeScreen(
                 )
             }
 
-            if (pdfExportState is PdfExportState.Loading) {
+            if (pdfExportState is PdfExportState.Loading || txtExportState is TxtExportState.Loading) {
                 Spacer(modifier = Modifier.height(24.dp))
                 CircularProgressIndicator(color = Color.Black)
             }

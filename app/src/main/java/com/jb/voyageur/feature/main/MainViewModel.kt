@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.jb.voyageur.core.domain.repository.VoyageurRepository
 import com.jb.voyageur.core.domain.usecase.ChampDescription
 import com.jb.voyageur.core.domain.usecase.ExportVoyageurPdfUseCase
+import com.jb.voyageur.core.domain.usecase.ExportVoyageurTxtUseCase
 import com.jb.voyageur.core.domain.usecase.ModifierDescriptionUseCase
 import com.jb.voyageur.core.domain.usecase.SerializerVoyageurUseCase
 import android.content.Context
@@ -23,6 +24,7 @@ class MainViewModel @Inject constructor(
     private val voyageurRepository: VoyageurRepository,
     private val modifierDescriptionUseCase: ModifierDescriptionUseCase,
     private val exportVoyageurPdfUseCase: ExportVoyageurPdfUseCase,
+    private val exportVoyageurTxtUseCase: ExportVoyageurTxtUseCase,
     private val serializerVoyageurUseCase: SerializerVoyageurUseCase
 ) : ViewModel() {
 
@@ -74,6 +76,9 @@ class MainViewModel @Inject constructor(
     private val _pdfExportState = MutableStateFlow<PdfExportState>(PdfExportState.Idle)
     val pdfExportState = _pdfExportState.asStateFlow()
 
+    private val _txtExportState = MutableStateFlow<TxtExportState>(TxtExportState.Idle)
+    val txtExportState = _txtExportState.asStateFlow()
+
     fun onRename(nouveauNom: String) {
         viewModelScope.launch {
             modifierDescriptionUseCase(voyageurId, ChampDescription.NOM, nouveauNom)
@@ -94,6 +99,24 @@ class MainViewModel @Inject constructor(
 
     fun onPdfExportConsumed() {
         _pdfExportState.value = PdfExportState.Idle
+    }
+
+    suspend fun getExportTxt(): String? = exportVoyageurTxtUseCase(voyageurId)
+
+    fun onExportTxt() {
+        viewModelScope.launch {
+            _txtExportState.value = TxtExportState.Loading
+            val txtText = getExportTxt()
+            if (txtText != null) {
+                _txtExportState.value = TxtExportState.Success(txtText, voyageurNom.value.ifBlank { "Voyageur" } + ".txt")
+            } else {
+                _txtExportState.value = TxtExportState.Error("Erreur lors de la génération du texte")
+            }
+        }
+    }
+
+    fun onTxtExportConsumed() {
+        _txtExportState.value = TxtExportState.Idle
     }
 
     fun onSaveJson(context: Context, uri: Uri) {
@@ -131,4 +154,11 @@ sealed interface PdfExportState {
         }
     }
     data class Error(val message: String) : PdfExportState
+}
+
+sealed interface TxtExportState {
+    data object Idle : TxtExportState
+    data object Loading : TxtExportState
+    data class Success(val data: String, val fileName: String) : TxtExportState
+    data class Error(val message: String) : TxtExportState
 }
