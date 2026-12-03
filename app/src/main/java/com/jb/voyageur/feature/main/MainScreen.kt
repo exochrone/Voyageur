@@ -46,6 +46,7 @@ import com.jb.voyageur.core.ui.composable.BarreNavigationEcran
 import com.jb.voyageur.core.ui.navigation.EcranCreation
 import com.jb.voyageur.core.ui.theme.LocalWindowWidthSizeClass
 import com.jb.voyageur.core.ui.theme.Luminari
+import com.jb.voyageur.core.ui.theme.VoyageurColors
 import com.jb.voyageur.feature.aide.AideScreen
 import com.jb.voyageur.feature.sauvegarde.SauvegardeScreen
 import com.jb.voyageur.feature.archetype.ArchetypeScreen
@@ -450,6 +451,13 @@ fun MainScreen(
                         value = tempName,
                         onValueChange = { tempName = it },
                         textStyle = TextStyle(fontFamily = NotoSerif),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = VoyageurColors.DialogText,
+                            unfocusedBorderColor = VoyageurColors.DialogText,
+                            focusedLabelColor = VoyageurColors.DialogText,
+                            unfocusedLabelColor = VoyageurColors.DialogText,
+                            cursorColor = VoyageurColors.DialogText
+                        ),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                         keyboardActions = KeyboardActions(onDone = { valider() }),

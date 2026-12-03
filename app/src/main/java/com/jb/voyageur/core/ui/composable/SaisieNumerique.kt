@@ -82,6 +82,13 @@ fun SaisieNumerique(
                         }
                     },
                     textStyle = TextStyle(fontFamily = NotoSerif),
+                    colors = TextFieldDefaults.colors(
+                        focusedIndicatorColor = VoyageurColors.DialogText,
+                        unfocusedIndicatorColor = VoyageurColors.DialogText,
+                        focusedLabelColor = VoyageurColors.DialogText,
+                        unfocusedLabelColor = VoyageurColors.DialogText,
+                        cursorColor = VoyageurColors.DialogText
+                    ),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { valider() }),
                     modifier = Modifier

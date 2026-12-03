@@ -18,6 +18,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.jb.voyageur.core.ui.theme.NotoSerif
+import com.jb.voyageur.core.ui.theme.VoyageurColors
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
@@ -30,7 +31,6 @@ import com.jb.voyageur.core.domain.model.Sexe
 import com.jb.voyageur.core.domain.usecase.ChampDescription
 import com.jb.voyageur.core.ui.composable.CaracteristiqueRow
 import com.jb.voyageur.core.ui.composable.HeureNaissancePicker
-import com.jb.voyageur.core.ui.theme.VoyageurColors
 import com.jb.voyageur.core.ui.util.FormatPhysique
 import com.jb.voyageur.feature.caracteristiques.ChampAffichage
 import com.jb.voyageur.feature.caracteristiques.CaracteristiquesUiState
@@ -323,6 +323,13 @@ fun SectionDescription(
                     value = tempValeur,
                     onValueChange = { tempValeur = it },
                     textStyle = TextStyle(fontFamily = NotoSerif),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = VoyageurColors.DialogText,
+                        unfocusedBorderColor = VoyageurColors.DialogText,
+                        focusedLabelColor = VoyageurColors.DialogText,
+                        unfocusedLabelColor = VoyageurColors.DialogText,
+                        cursorColor = VoyageurColors.DialogText
+                    ),
                     keyboardOptions = if (isNumeric) KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done) else KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { valider() }),
                     modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)

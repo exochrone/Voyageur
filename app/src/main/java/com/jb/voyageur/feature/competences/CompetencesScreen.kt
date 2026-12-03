@@ -171,6 +171,13 @@ fun CompetencesScreen(
                     value = name,
                     onValueChange = { name = it },
                     textStyle = TextStyle(fontFamily = NotoSerif),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = VoyageurColors.DialogText,
+                        unfocusedBorderColor = VoyageurColors.DialogText,
+                        focusedLabelColor = VoyageurColors.DialogText,
+                        unfocusedLabelColor = VoyageurColors.DialogText,
+                        cursorColor = VoyageurColors.DialogText
+                    ),
                     label = { Text("Nom de la compétence") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
@@ -206,6 +213,13 @@ fun CompetencesScreen(
                         value = newName,
                         onValueChange = { newName = it },
                         textStyle = TextStyle(fontFamily = NotoSerif),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = VoyageurColors.DialogText,
+                            unfocusedBorderColor = VoyageurColors.DialogText,
+                            focusedLabelColor = VoyageurColors.DialogText,
+                            unfocusedLabelColor = VoyageurColors.DialogText,
+                            cursorColor = VoyageurColors.DialogText
+                        ),
                         label = { Text("Renommer") },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
