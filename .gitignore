@@ -28,3 +28,5 @@ google-services.json
 
 # Dossier .idea plus complet
 .idea/
+
+/app/release
