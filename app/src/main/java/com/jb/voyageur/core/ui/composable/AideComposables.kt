@@ -26,14 +26,15 @@ fun InfoAideContent(
                 text = titre,
                 fontFamily = NotoSerif,
                 fontSize = 24.sp,
-                color = MaterialTheme.colorScheme.primary
+                color = VoyageurColors.DialogText
             )
             Spacer(Modifier.height(12.dp))
             Text(
                 text = description,
                 fontFamily = NotoSerif,
                 fontSize = 16.sp,
-                lineHeight = 22.sp
+                lineHeight = 22.sp,
+                color = VoyageurColors.DialogText
             )
             mentions.forEach { mention ->
                 Text(

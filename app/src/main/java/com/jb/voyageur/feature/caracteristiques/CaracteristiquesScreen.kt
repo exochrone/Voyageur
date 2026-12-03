@@ -58,15 +58,23 @@ fun CaracteristiquesScreen(
         AlertDialog(
             onDismissRequest = viewModel::annulerChangementHautRevant,
             containerColor = VoyageurColors.DialogBackground,
+            titleContentColor = VoyageurColors.DialogText,
+            textContentColor = VoyageurColors.DialogText,
             title = { Text(stringResource(R.string.vrai_revant_confirmation_titre)) },
             text = { Text(stringResource(R.string.vrai_revant_confirmation_message, displayedName)) },
             confirmButton = {
-                TextButton(onClick = viewModel::confirmerChangementHautRevant) {
+                TextButton(
+                    onClick = viewModel::confirmerChangementHautRevant,
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                ) {
                     Text(stringResource(R.string.oui))
                 }
             },
             dismissButton = {
-                TextButton(onClick = viewModel::annulerChangementHautRevant) {
+                TextButton(
+                    onClick = viewModel::annulerChangementHautRevant,
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                ) {
                     Text(stringResource(R.string.non))
                 }
             }
@@ -554,13 +562,13 @@ fun ZoneAide(
                 val aide = remember(champAide) {
                     provider.pour(champAide, context.resources)
                 }
-                Text(text = aide.titre, fontFamily = NotoSerif, fontSize = 24.sp)
+                Text(text = aide.titre, fontFamily = NotoSerif, fontSize = 24.sp, color = VoyageurColors.DialogText)
                 if (aide.description.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
-                    Text(text = aide.description, fontFamily = NotoSerif, fontSize = 16.sp)
+                    Text(text = aide.description, fontFamily = NotoSerif, fontSize = 16.sp, color = VoyageurColors.DialogText)
                 }
             } else {
-                Text(text = stringResource(R.string.aide_invitation))
+                Text(text = stringResource(R.string.aide_invitation), color = VoyageurColors.DialogText)
             }
         }
     }

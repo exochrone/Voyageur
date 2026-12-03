@@ -70,12 +70,17 @@ fun SortsScreen(
 
     messageErreur?.let { resId ->
         AlertDialog(
-        containerColor = VoyageurColors.DialogBackground,
             onDismissRequest = viewModel::effacerErreur,
+            containerColor = VoyageurColors.DialogBackground,
+            titleContentColor = VoyageurColors.DialogText,
+            textContentColor = VoyageurColors.DialogText,
             title = { Text(stringResource(R.string.sorts_achat_impossible_titre)) },
             text = { Text(stringResource(resId)) },
             confirmButton = {
-                TextButton(onClick = viewModel::effacerErreur) {
+                TextButton(
+                    onClick = viewModel::effacerErreur,
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                ) {
                     Text(stringResource(R.string.valider))
                 }
             }
@@ -294,6 +299,8 @@ fun AchatSortDialog(
 
     AlertDialog(
         containerColor = VoyageurColors.DialogBackground,
+        titleContentColor = VoyageurColors.DialogText,
+        textContentColor = VoyageurColors.DialogText,
         onDismissRequest = onDismiss,
         title = { 
             Text(
@@ -335,16 +342,28 @@ fun AchatSortDialog(
         },
         confirmButton = {
             if (estConnu) {
-                Button(onClick = onRembourser) { Text(stringResource(R.string.sorts_rembourser)) }
+                Button(
+                    onClick = onRembourser,
+                    colors = ButtonDefaults.buttonColors(containerColor = VoyageurColors.DialogText, contentColor = Color.White)
+                ) { Text(stringResource(R.string.sorts_rembourser)) }
             } else if (accessible) {
-                Button(onClick = { onAcheter(coutTotal) }) { Text(stringResource(R.string.sorts_acheter)) }
+                Button(
+                    onClick = { onAcheter(coutTotal) },
+                    colors = ButtonDefaults.buttonColors(containerColor = VoyageurColors.DialogText, contentColor = Color.White)
+                ) { Text(stringResource(R.string.sorts_acheter)) }
             } else {
-                Button(onClick = onDismiss) { Text(stringResource(R.string.valider)) }
+                Button(
+                    onClick = onDismiss,
+                    colors = ButtonDefaults.buttonColors(containerColor = VoyageurColors.DialogText, contentColor = Color.White)
+                ) { Text(stringResource(R.string.valider)) }
             }
         },
         dismissButton = {
             if (estConnu || accessible) {
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.annuler)) }
+                TextButton(
+                    onClick = onDismiss,
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                ) { Text(stringResource(R.string.annuler)) }
             }
         }
     )

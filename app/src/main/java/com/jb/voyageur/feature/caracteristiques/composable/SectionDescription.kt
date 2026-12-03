@@ -318,6 +318,8 @@ fun SectionDescription(
         AlertDialog(
             onDismissRequest = { editChamp = null },
             containerColor = VoyageurColors.DialogBackground,
+            titleContentColor = VoyageurColors.DialogText,
+            textContentColor = VoyageurColors.DialogText,
             title = { Text(stringResource(R.string.dialog_edit_title, dialogTitle)) },
             text = {
                 OutlinedTextField(
@@ -337,10 +339,16 @@ fun SectionDescription(
                 )
             },
             confirmButton = {
-                TextButton(onClick = { valider() }) { Text(stringResource(R.string.valider)) }
+                TextButton(
+                    onClick = { valider() },
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                ) { Text(stringResource(R.string.valider)) }
             },
             dismissButton = {
-                TextButton(onClick = { editChamp = null }) { Text(stringResource(R.string.annuler)) }
+                TextButton(
+                    onClick = { editChamp = null },
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                ) { Text(stringResource(R.string.annuler)) }
             }
         )
         LaunchedEffect(Unit) {

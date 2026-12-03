@@ -63,6 +63,8 @@ fun SaisieNumerique(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = VoyageurColors.DialogBackground,
+        titleContentColor = VoyageurColors.DialogText,
+        textContentColor = VoyageurColors.DialogText,
         title = { Text(titre) },
         text = {
             Row(
@@ -107,12 +109,18 @@ fun SaisieNumerique(
             }
         },
         confirmButton = {
-            TextButton(onClick = { valider() }) {
+            TextButton(
+                onClick = { valider() },
+                colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+            ) {
                 Text(stringResource(R.string.valider))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(
+                onClick = onDismiss,
+                colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+            ) {
                 Text(stringResource(R.string.annuler))
             }
         }

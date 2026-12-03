@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.*
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -144,12 +145,17 @@ fun CompetencesScreen(
 
     if (archetypeCompletAlerte) {
         AlertDialog(
-        containerColor = VoyageurColors.DialogBackground,
             onDismissRequest = viewModel::effacerAlerteArchetype,
+            containerColor = VoyageurColors.DialogBackground,
+            titleContentColor = VoyageurColors.DialogText,
+            textContentColor = VoyageurColors.DialogText,
             title = { Text("Création impossible") },
             text = { Text("L'archétype est terminé : impossible de créer une compétence.") },
             confirmButton = {
-                TextButton(onClick = viewModel::effacerAlerteArchetype) {
+                TextButton(
+                    onClick = viewModel::effacerAlerteArchetype,
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                ) {
                     Text(stringResource(R.string.valider))
                 }
             }
@@ -165,8 +171,10 @@ fun CompetencesScreen(
             }
         }
         AlertDialog(
-        containerColor = VoyageurColors.DialogBackground,
             onDismissRequest = { showAddCustomDialog = null },
+            containerColor = VoyageurColors.DialogBackground,
+            titleContentColor = VoyageurColors.DialogText,
+            textContentColor = VoyageurColors.DialogText,
             title = { Text("Nouvelle compétence") },
             text = {
                 OutlinedTextField(
@@ -189,11 +197,15 @@ fun CompetencesScreen(
             confirmButton = {
                 TextButton(
                     onClick = { validerAdd() },
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText),
                     enabled = name.isNotBlank()
                 ) { Text(stringResource(R.string.valider)) }
             },
             dismissButton = {
-                TextButton(onClick = { showAddCustomDialog = null }) { Text(stringResource(R.string.annuler)) }
+                TextButton(
+                    onClick = { showAddCustomDialog = null },
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                ) { Text(stringResource(R.string.annuler)) }
             }
         )
     }
@@ -207,8 +219,10 @@ fun CompetencesScreen(
             }
         }
         AlertDialog(
-        containerColor = VoyageurColors.DialogBackground,
             onDismissRequest = { showManageCustomDialog = null },
+            containerColor = VoyageurColors.DialogBackground,
+            titleContentColor = VoyageurColors.DialogText,
+            textContentColor = VoyageurColors.DialogText,
             title = { Text("Gérer la compétence") },
             text = {
                 Column {
@@ -232,19 +246,26 @@ fun CompetencesScreen(
             },
             confirmButton = {
                 Row {
-                    TextButton(onClick = {
-                        item.customKey?.let { viewModel.supprimerCompetenceCustom(it) }
-                        showManageCustomDialog = null
-                    }) { Text("Supprimer", color = Color.Red) }
+                    TextButton(
+                        onClick = {
+                            item.customKey?.let { viewModel.supprimerCompetenceCustom(it) }
+                            showManageCustomDialog = null
+                        },
+                        colors = ButtonDefaults.textButtonColors(contentColor = Color.Red)
+                    ) { Text("Supprimer", color = Color.Red) }
                     
                     TextButton(
                         onClick = { validerRename() },
+                        colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText),
                         enabled = newName.isNotBlank()
                     ) { Text(stringResource(R.string.valider)) }
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showManageCustomDialog = null }) { Text(stringResource(R.string.annuler)) }
+                TextButton(
+                    onClick = { showManageCustomDialog = null },
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                ) { Text(stringResource(R.string.annuler)) }
             }
         )
     }
@@ -278,12 +299,17 @@ fun CompetencesScreen(
 
     messageDraconicBloque?.let { msg ->
         AlertDialog(
-        containerColor = VoyageurColors.DialogBackground,
             onDismissRequest = viewModel::effacerMessageDraconic,
+            containerColor = VoyageurColors.DialogBackground,
+            titleContentColor = VoyageurColors.DialogText,
+            textContentColor = VoyageurColors.DialogText,
             title = { Text(stringResource(R.string.competences_modif_impossible_titre)) },
             text = { Text(msg) },
             confirmButton = {
-                TextButton(onClick = viewModel::effacerMessageDraconic) {
+                TextButton(
+                    onClick = viewModel::effacerMessageDraconic,
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                ) {
                     Text(stringResource(R.string.valider))
                 }
             }

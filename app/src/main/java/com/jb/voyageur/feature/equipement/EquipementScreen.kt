@@ -70,10 +70,15 @@ fun EquipementScreen(
         AlertDialog(
             onDismissRequest = viewModel::effacerErreur,
             containerColor = VoyageurColors.DialogBackground,
+            titleContentColor = VoyageurColors.DialogText,
+            textContentColor = VoyageurColors.DialogText,
             title = { Text(stringResource(R.string.equipement_achat_impossible_titre)) },
             text  = { Text(stringResource(resId)) },
             confirmButton = {
-                TextButton(onClick = viewModel::effacerErreur) {
+                TextButton(
+                    onClick = viewModel::effacerErreur,
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                ) {
                     Text(stringResource(R.string.valider))
                 }
             }

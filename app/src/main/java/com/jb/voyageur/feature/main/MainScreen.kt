@@ -143,12 +143,17 @@ fun MainScreen(
 
     if (pdfExportState is PdfExportState.Error) {
         AlertDialog(
-        containerColor = VoyageurColors.DialogBackground,
             onDismissRequest = viewModel::onPdfExportConsumed,
+            containerColor = VoyageurColors.DialogBackground,
+            titleContentColor = VoyageurColors.DialogText,
+            textContentColor = VoyageurColors.DialogText,
             title = { Text(stringResource(R.string.pdf_export_erreur_titre)) },
             text = { Text((pdfExportState as PdfExportState.Error).message) },
             confirmButton = {
-                TextButton(onClick = viewModel::onPdfExportConsumed) {
+                TextButton(
+                    onClick = viewModel::onPdfExportConsumed,
+                    colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                ) {
                     Text(stringResource(R.string.valider))
                 }
             }
@@ -445,8 +450,10 @@ fun MainScreen(
                 showRenameDialog = false
             }
             AlertDialog(
-        containerColor = VoyageurColors.DialogBackground,
                 onDismissRequest = { showRenameDialog = false },
+                containerColor = VoyageurColors.DialogBackground,
+                titleContentColor = VoyageurColors.DialogText,
+                textContentColor = VoyageurColors.DialogText,
                 title = { Text(stringResource(R.string.description_nom_voyageur)) },
                 text = {
                     OutlinedTextField(
@@ -467,10 +474,16 @@ fun MainScreen(
                     )
                 },
                 confirmButton = {
-                    TextButton(onClick = { valider() }) { Text(stringResource(R.string.valider)) }
+                    TextButton(
+                        onClick = { valider() },
+                        colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                    ) { Text(stringResource(R.string.valider)) }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showRenameDialog = false }) { Text(stringResource(R.string.annuler)) }
+                    TextButton(
+                        onClick = { showRenameDialog = false },
+                        colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                    ) { Text(stringResource(R.string.annuler)) }
                 }
             )
             LaunchedEffect(Unit) {
@@ -480,20 +493,28 @@ fun MainScreen(
 
         if (showRetourConfirmation) {
             AlertDialog(
-        containerColor = VoyageurColors.DialogBackground,
                 onDismissRequest = { showRetourConfirmation = false },
+                containerColor = VoyageurColors.DialogBackground,
+                titleContentColor = VoyageurColors.DialogText,
+                textContentColor = VoyageurColors.DialogText,
                 title = { Text(stringResource(R.string.retour_confirmation_titre)) },
                 text = { Text(stringResource(R.string.retour_confirmation_message)) },
                 confirmButton = {
-                    TextButton(onClick = {
-                        showRetourConfirmation = false
-                        onBackToAccueil()
-                    }) {
+                    TextButton(
+                        onClick = {
+                            showRetourConfirmation = false
+                            onBackToAccueil()
+                        },
+                        colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                    ) {
                         Text(stringResource(R.string.confirmer))
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showRetourConfirmation = false }) {
+                    TextButton(
+                        onClick = { showRetourConfirmation = false },
+                        colors = ButtonDefaults.textButtonColors(contentColor = VoyageurColors.DialogText)
+                    ) {
                         Text(stringResource(R.string.annuler))
                     }
                 }

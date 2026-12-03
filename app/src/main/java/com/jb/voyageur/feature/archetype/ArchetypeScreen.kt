@@ -8,6 +8,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
@@ -70,10 +71,15 @@ fun ArchetypeScreen(
         AlertDialog(
             onDismissRequest = viewModel::dismissError,
             containerColor = VoyageurColors.DialogBackground,
+            titleContentColor = VoyageurColors.DialogText,
+            textContentColor = VoyageurColors.DialogText,
             title = { Text("Attribution impossible", fontFamily = NotoSerif, fontWeight = FontWeight.Bold) },
             text = { Text(message, fontFamily = NotoSerif) },
             confirmButton = {
-                Button(onClick = viewModel::dismissError) {
+                Button(
+                    onClick = viewModel::dismissError,
+                    colors = ButtonDefaults.buttonColors(containerColor = VoyageurColors.DialogText, contentColor = Color.White)
+                ) {
                     Text(stringResource(R.string.valider))
                 }
             }
