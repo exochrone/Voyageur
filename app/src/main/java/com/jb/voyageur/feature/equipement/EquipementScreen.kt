@@ -12,6 +12,7 @@ import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -105,98 +106,95 @@ fun EquipementContent(
         avaitDesPossedes = aDesPossedes
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        Column(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxSize()) {
 
-            BarreNavigationEcran(
-                titre          = stringResource(R.string.menu_equipement),
-                ecranCourant   = EcranCreation.EQUIPEMENT,
-                afficherSorts  = uiState.aDesSortsAccessibles,
-                onNaviguerVers = onNaviguerVers
-            )
+        BarreNavigationEcran(
+            titre          = stringResource(R.string.menu_equipement),
+            ecranCourant   = EcranCreation.EQUIPEMENT,
+            afficherSorts  = uiState.aDesSortsAccessibles,
+            onNaviguerVers = onNaviguerVers
+        )
 
-            // Tabs
-            ScrollableTabRow(
-                selectedTabIndex = pagerState.currentPage,
-                containerColor   = Color.Transparent,
-                edgePadding      = 8.dp,
-                divider          = {},
-                indicator = { tabPositions ->
-                    if (pagerState.currentPage < tabPositions.size) {
-                        TabRowDefaults.SecondaryIndicator(
-                            Modifier.tabIndicatorOffset(tabPositions[pagerState.currentPage]),
-                            color = VoyageurColors.NomCaracteristique
-                        )
-                    }
-                }
-            ) {
-                if (aDesPossedes) {
-                    // Tab "Équipement possédé"
-                    Tab(
-                        selected = pagerState.currentPage == 0,
-                        onClick  = { scope.launch { pagerState.animateScrollToPage(0) } },
-                        text = {
-                            Text(
-                                text       = stringResource(R.string.equipement_possede_titre),
-                                fontFamily = Luminari,
-                                fontSize   = 18.sp,
-                                color      = Color.Black  // libellé noir
-                            )
-                        }
-                    )
-                }
-                // Tabs catégories
-                uiState.colonnesCatalogue.forEachIndexed { index, col ->
-                    val tabIndex = if (aDesPossedes) index + 1 else index
-                    Tab(
-                        selected = pagerState.currentPage == tabIndex,
-                        onClick  = { scope.launch { pagerState.animateScrollToPage(tabIndex) } },
-                        text = {
-                            Text(
-                                text       = col.categorie.nom,
-                                fontFamily = Luminari,
-                                fontSize   = 18.sp,
-                                color      = VoyageurColors.NomCaracteristique  // libellé bleu
-                            )
-                        }
+        // Tabs
+        ScrollableTabRow(
+            selectedTabIndex = pagerState.currentPage,
+            containerColor   = Color.Transparent,
+            edgePadding      = 8.dp,
+            divider          = {},
+            indicator = { tabPositions ->
+                if (pagerState.currentPage < tabPositions.size) {
+                    TabRowDefaults.SecondaryIndicator(
+                        Modifier.tabIndicatorOffset(tabPositions[pagerState.currentPage]),
+                        color = VoyageurColors.NomCaracteristique
                     )
                 }
             }
-
-            // Pager
-            HorizontalPager(
-                state             = pagerState,
-                modifier          = Modifier
-                    .weight(1f)
-                    .padding(top = 8.dp, bottom = 64.dp), // Ajusté pour le footer plus large
-                verticalAlignment = Alignment.Top
-            ) { page ->
-                if (aDesPossedes && page == 0) {
-                    ColonnePossedes(
-                        colonne      = uiState.colonnePossedes,
-                        onAcheter    = onAcheter,
-                        onRembourser = onRembourser,
-                        fortune      = uiState.fortune
-                    )
-                } else {
-                    val catalogueIndex = if (aDesPossedes) page - 1 else page
-                    ColonneCatalogue(
-                        colonne   = uiState.colonnesCatalogue[catalogueIndex],
-                        onAcheter = onAcheter,
-                        onRembourser = onRembourser,
-                        fortune      = uiState.fortune
-                    )
-                }
+        ) {
+            if (aDesPossedes) {
+                // Tab "Équipement possédé"
+                Tab(
+                    selected = pagerState.currentPage == 0,
+                    onClick  = { scope.launch { pagerState.animateScrollToPage(0) } },
+                    text = {
+                        Text(
+                            text       = stringResource(R.string.equipement_possede_titre),
+                            fontFamily = Luminari,
+                            fontSize   = 18.sp,
+                            color      = Color.Black  // libellé noir
+                        )
+                    }
+                )
+            }
+            // Tabs catégories
+            uiState.colonnesCatalogue.forEachIndexed { index, col ->
+                val tabIndex = if (aDesPossedes) index + 1 else index
+                Tab(
+                    selected = pagerState.currentPage == tabIndex,
+                    onClick  = { scope.launch { pagerState.animateScrollToPage(tabIndex) } },
+                    text = {
+                        Text(
+                            text       = col.categorie.nom,
+                            fontFamily = Luminari,
+                            fontSize   = 18.sp,
+                            color      = VoyageurColors.NomCaracteristique  // libellé bleu
+                        )
+                    }
+                )
             }
         }
 
-        // Sticky bas — Fortune + Encombrement total
+        // Pager (non superposé grâce à clipToBounds)
+        HorizontalPager(
+            state             = pagerState,
+            modifier          = Modifier
+                .weight(1f)
+                .clipToBounds()
+                .padding(top = 8.dp),
+            verticalAlignment = Alignment.Top
+        ) { page ->
+            if (aDesPossedes && page == 0) {
+                ColonnePossedes(
+                    colonne      = uiState.colonnePossedes,
+                    onAcheter    = onAcheter,
+                    onRembourser = onRembourser,
+                    fortune      = uiState.fortune
+                )
+            } else {
+                val catalogueIndex = if (aDesPossedes) page - 1 else page
+                ColonneCatalogue(
+                    colonne   = uiState.colonnesCatalogue[catalogueIndex],
+                    onAcheter = onAcheter,
+                    onRembourser = onRembourser,
+                    fortune      = uiState.fortune
+                )
+            }
+        }
+
+        // Sticky bas — Fortune + Encombrement total (Bandeau en bas, non superposé)
         Surface(
             color           = VoyageurColors.ParcheminBase.copy(alpha = 0.3f),
             shadowElevation = 0.dp,
-            modifier        = Modifier
-                .align(Alignment.BottomEnd)
-                .fillMaxWidth()
+            modifier        = Modifier.fillMaxWidth()
         ) {
             Column(
                 modifier             = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),

@@ -8,15 +8,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
 import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -35,7 +32,6 @@ import com.jb.voyageur.core.ui.composable.AideBottomSheet
 import com.jb.voyageur.core.ui.composable.BarreNavigationEcran
 import com.jb.voyageur.core.ui.composable.CompetenceRow
 import com.jb.voyageur.core.ui.composable.ParcheminBackground
-import com.jb.voyageur.core.ui.helper.AideCompetenceProvider
 import com.jb.voyageur.core.ui.navigation.EcranCreation
 import com.jb.voyageur.core.ui.theme.Luminari
 import com.jb.voyageur.core.ui.theme.VoyageurColors
@@ -97,7 +93,6 @@ fun CompetencesScreen(
                                 item.competence.nom == "Survie en extérieur" && 
                                     item.niveauActuel == item.borneInf &&
                                     item.borneInf > -8 -> { 
-                                    // Trouver toutes les survies spécifiques
                                     val specificItems = state.colonnes
                                         .flatMap { it.items }
                                         .filterIsInstance<CompetenceUiItem.Individuelle>()
@@ -112,7 +107,6 @@ fun CompetencesScreen(
                                     highlightedSkills = blockers.toSet()
                                 }
                                 item.appartientAuTronc != null && item.niveauActuel == 0 && item.borneInf == 0 -> {
-                                    // Bloqué à 0 car un autre membre du tronc est > 0
                                     val troncItems = state.colonnes
                                         .flatMap { it.items }
                                         .filterIsInstance<CompetenceUiItem.Individuelle>()
@@ -131,8 +125,8 @@ fun CompetencesScreen(
                         }
                     },
                     onAddCustom = { famille, index -> 
-                        val state = uiState as? CompetencesUiState.Success
-                        if (state?.archetypeEstComplet == true) {
+                        val currentState = uiState as? CompetencesUiState.Success
+                        if (currentState?.archetypeEstComplet == true) {
                             viewModel.onTaperPlaceholder()
                         } else {
                             showAddCustomDialog = famille to index 
@@ -157,7 +151,6 @@ fun CompetencesScreen(
         )
     }
 
-    // Dialogues de gestion des compétences custom
     showAddCustomDialog?.let { (famille, index) ->
         var name by remember { mutableStateOf("") }
         AlertDialog(
@@ -238,15 +231,18 @@ fun CompetencesScreen(
             ?.filterIsInstance<CompetenceUiItem.Individuelle>()
             ?.find { (it.customKey ?: it.competence.nom) == nom }
             
-        val finalDescription = if (item != null && niveauArchetype != null && item.niveauActuel == niveauArchetype) {
-            aide.description + "\n\nNiveau d'archétype atteint"
-        } else {
-            aide.description
+        val mentions = mutableListOf<String>()
+        if (item != null && niveauArchetype != null && item.niveauActuel == niveauArchetype) {
+            mentions.add("* Niveau d'archétype atteint")
+        }
+        if (item != null && item.estVerrouilleParSorts) {
+            mentions.add(stringResource(R.string.sorts_voie_verrouillee))
         }
 
         AideBottomSheet(
             titre = aide.titre,
-            description = finalDescription,
+            description = aide.description,
+            mentions = mentions,
             onDismiss = viewModel::onFermerAide
         )
     }
@@ -284,124 +280,122 @@ fun CompetencesContent(
     val pagerState = rememberPagerState { uiState.colonnes.size }
     val scope = rememberCoroutineScope()
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            BarreNavigationEcran(
-                titre = stringResource(R.string.menu_competences),
-                ecranCourant = EcranCreation.COMPETENCES,
-                afficherSorts = uiState.aDesSortsAccessibles,
-                onNaviguerVers = onNaviguerVers
-            )
+    Column(modifier = Modifier.fillMaxSize()) {
+        BarreNavigationEcran(
+            titre = stringResource(R.string.menu_competences),
+            ecranCourant = EcranCreation.COMPETENCES,
+            afficherSorts = uiState.aDesSortsAccessibles,
+            onNaviguerVers = onNaviguerVers
+        )
 
-            // Indicateur de famille TabRow
-            ScrollableTabRow(
-                selectedTabIndex = pagerState.currentPage,
-                containerColor = Color.Transparent,
-                contentColor = VoyageurColors.NomCaracteristique,
-                edgePadding = 8.dp,
-                divider = {},
-                indicator = { tabPositions ->
-                    if (pagerState.currentPage < tabPositions.size) {
-                        TabRowDefaults.SecondaryIndicator(
-                            modifier = Modifier.tabIndicatorOffset(tabPositions[pagerState.currentPage]),
-                            color = VoyageurColors.NomCaracteristique
-                        )
-                    }
-                }
-            ) {
-                uiState.colonnes.forEachIndexed { index, colonne ->
-                    Tab(
-                        selected = pagerState.currentPage == index,
-                        onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
-                        text = {
-                            Text(
-                                text = stringResource(colonne.famille.titreColonneRes),
-                                fontFamily = Luminari,
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1
-                            )
-                        }
+        // Indicateur de famille TabRow
+        ScrollableTabRow(
+            selectedTabIndex = pagerState.currentPage,
+            containerColor = Color.Transparent,
+            contentColor = VoyageurColors.NomCaracteristique,
+            edgePadding = 8.dp,
+            divider = {},
+            indicator = { tabPositions ->
+                if (pagerState.currentPage < tabPositions.size) {
+                    TabRowDefaults.SecondaryIndicator(
+                        modifier = Modifier.tabIndicatorOffset(tabPositions[pagerState.currentPage]),
+                        color = VoyageurColors.NomCaracteristique
                     )
                 }
             }
-
-            // Pager des colonnes
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(top = 24.dp)
-                    .padding(bottom = 40.dp), // Réserver l'espace pour le sticky bottom
-                verticalAlignment = Alignment.Top
-            ) { page ->
-                val colonne = uiState.colonnes[page]
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(vertical = 12.dp)
-                ) {
-                    items(colonne.items, key = { 
-                        when(it) {
-                            is CompetenceUiItem.Individuelle -> it.customKey ?: it.competence.nom
-                            is CompetenceUiItem.Placeholder -> "placeholder_${it.famille.name}_${it.index}"
-                        }
-                    }) { item ->
-                        when(item) {
-                            is CompetenceUiItem.Individuelle -> {
-                                CompetenceRow(
-                                    nom = item.competence.nom,
-                                    niveauActuel = item.niveauActuel,
-                                    niveauBase = item.competence.niveauBase,
-                                    coutCumule = item.coutCumule,
-                                    borneInf = item.borneInf,
-                                    borneSup = item.borneSup,
-                                    onNiveauChange = { nouveau ->
-                                        when {
-                                            item.appartientAuTronc != null ->
-                                                onTroncChange(item.appartientAuTronc, item.competence.nom, nouveau)
-                                            item.competence.famille == FamilleCompetence.DRACONIC -> {
-                                                val voie = VoieDraconic.entries.firstOrNull {
-                                                    it.name.lowercase().replaceFirstChar { c -> c.uppercase() } == item.competence.nom
-                                                }
-                                                if (voie != null) onDraconicChange(voie, nouveau)
-                                            }
-                                            else ->
-                                                onCompetenceChange(item.customKey ?: item.competence.nom, item.competence.niveauBase, nouveau)
-                                        }
-                                    },
-                                    onAideRequise = { onAideRequise(item.competence.nom) },
-                                    onDragEnd = onDragEnd,
-                                    onAtBorneChange = { isAtBorne -> onAtBorneChange(item, isAtBorne) },
-                                    isForceRed = item.competence.nom in highlightedSkills,
-                                    isVerrouille = item.estVerrouilleParSorts,
-                                    isCustom = item.isCustom,
-                                    onCustomNameClick = { onManageCustom(item) },
-                                    onVerrouilleClick = {
-                                        val voie = VoieDraconic.entries.firstOrNull {
-                                            it.name.lowercase().replaceFirstChar { c -> c.uppercase() } == item.competence.nom
-                                        }
-                                        if (voie != null) onDraconicChange(voie, item.niveauActuel)
-                                    },
-                                    modifier = Modifier.padding(vertical = 5.dp)
-                                )
-                            }
-                            is CompetenceUiItem.Placeholder -> {
-                                PlaceholderRow(onClick = { onAddCustom(item.famille, item.index) })
-                            }
-                        }
-                        HorizontalDivider(color = VoyageurColors.NomCaracteristique.copy(alpha = 0.06f))
+        ) {
+            uiState.colonnes.forEachIndexed { index, colonne ->
+                Tab(
+                    selected = pagerState.currentPage == index,
+                    onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
+                    text = {
+                        Text(
+                            text = stringResource(colonne.famille.titreColonneRes),
+                            fontFamily = Luminari,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1
+                        )
                     }
+                )
+            }
+        }
+
+        // Pager des colonnes (non superposé grâce à clipToBounds)
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier
+                .weight(1f)
+                .clipToBounds()
+                .padding(top = 24.dp),
+            verticalAlignment = Alignment.Top
+        ) { page ->
+            val colonne = uiState.colonnes[page]
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(vertical = 12.dp)
+            ) {
+                items(colonne.items, key = {
+                    when(it) {
+                        is CompetenceUiItem.Individuelle -> it.customKey ?: it.competence.nom
+                        is CompetenceUiItem.Placeholder -> "placeholder_${it.famille.name}_${it.index}"
+                    }
+                }) { item ->
+                    when(item) {
+                        is CompetenceUiItem.Individuelle -> {
+                            val niveauArchetypeAtteint = item.niveauArchetype != null && item.niveauActuel == item.niveauArchetype
+                            CompetenceRow(
+                                nom = item.competence.nom,
+                                niveauActuel = item.niveauActuel,
+                                niveauBase = item.competence.niveauBase,
+                                coutCumule = item.coutCumule,
+                                borneInf = item.borneInf,
+                                borneSup = item.borneSup,
+                                onNiveauChange = { nouveau ->
+                                    when {
+                                        item.appartientAuTronc != null ->
+                                            onTroncChange(item.appartientAuTronc, item.competence.nom, nouveau)
+                                        item.competence.famille == FamilleCompetence.DRACONIC -> {
+                                            val voie = VoieDraconic.entries.firstOrNull {
+                                                it.name.lowercase().replaceFirstChar { c -> c.uppercase() } == item.competence.nom
+                                            }
+                                            if (voie != null) onDraconicChange(voie, nouveau)
+                                        }
+                                        else ->
+                                            onCompetenceChange(item.customKey ?: item.competence.nom, item.competence.niveauBase, nouveau)
+                                    }
+                                },
+                                onAideRequise = { onAideRequise(item.competence.nom) },
+                                onDragEnd = onDragEnd,
+                                onAtBorneChange = { isAtBorne -> onAtBorneChange(item, isAtBorne) },
+                                isForceRed = item.competence.nom in highlightedSkills,
+                                isVerrouille = item.estVerrouilleParSorts,
+                                isCustom = item.isCustom,
+                                onCustomNameClick = { onManageCustom(item) },
+                                onVerrouilleClick = {
+                                    val voie = VoieDraconic.entries.firstOrNull {
+                                        it.name.lowercase().replaceFirstChar { c -> c.uppercase() } == item.competence.nom
+                                    }
+                                    if (voie != null) onDraconicChange(voie, item.niveauActuel)
+                                },
+                                niveauArchetypeAtteint = niveauArchetypeAtteint,
+                                modifier = Modifier.padding(vertical = 5.dp)
+                            )
+                        }
+                        is CompetenceUiItem.Placeholder -> {
+                            PlaceholderRow(onClick = { onAddCustom(item.famille, item.index) })
+                        }
+                    }
+                    HorizontalDivider(color = VoyageurColors.NomCaracteristique.copy(alpha = 0.06f))
                 }
             }
         }
 
-        // Compteur de points restants — Sticky Bottom
+        // Compteur de points restants — Bandeau en bas (non superposé)
         Surface(
             color = VoyageurColors.ParcheminBase.copy(alpha = 0.3f),
             shadowElevation = 0.dp,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .fillMaxWidth()
+            modifier = Modifier.fillMaxWidth()
         ) {
             Column(
                 modifier = Modifier

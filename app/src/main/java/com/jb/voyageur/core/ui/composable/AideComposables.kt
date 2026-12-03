@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -12,6 +14,7 @@ import androidx.compose.ui.unit.sp
 fun InfoAideContent(
     titre: String,
     description: String,
+    mentions: List<String> = emptyList(),
     modifier: Modifier = Modifier
 ) {
     Column(modifier.padding(16.dp)) {
@@ -28,6 +31,16 @@ fun InfoAideContent(
             fontSize = 16.sp,
             lineHeight = 22.sp
         )
+        mentions.forEach { mention ->
+            Text(
+                text = mention,
+                fontFamily = FontFamily.Serif,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.Black
+            )
+        }
     }
 }
 
@@ -36,6 +49,7 @@ fun InfoAideContent(
 fun AideBottomSheet(
     titre: String,
     description: String,
+    mentions: List<String> = emptyList(),
     onDismiss: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState()
@@ -43,7 +57,7 @@ fun AideBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState
     ) {
-        InfoAideContent(titre = titre, description = description)
+        InfoAideContent(titre = titre, description = description, mentions = mentions)
         Spacer(Modifier.height(32.dp))
     }
 }

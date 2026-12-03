@@ -13,6 +13,7 @@ import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -108,109 +109,113 @@ fun SortsContent(
         avaitDesSorts = aDesSorts
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            BarreNavigationEcran(
-                titre = stringResource(R.string.menu_sorts),
-                ecranCourant = EcranCreation.SORTS,
-                afficherSorts = true, // On y est, donc forcé à true pour permettre le retour
-                onNaviguerVers = onNaviguerVers
-            )
+    Column(modifier = Modifier.fillMaxSize()) {
+        BarreNavigationEcran(
+            titre = stringResource(R.string.menu_sorts),
+            ecranCourant = EcranCreation.SORTS,
+            afficherSorts = true, // On y est, donc forcé à true pour permettre le retour
+            onNaviguerVers = onNaviguerVers
+        )
 
-            ScrollableTabRow(
-                selectedTabIndex = pagerState.currentPage,
-                containerColor = Color.Transparent,
-                contentColor = VoyageurColors.NomCaracteristique,
-                edgePadding = 8.dp,
-                divider = {},
-                indicator = { tabPositions ->
-                    if (pagerState.currentPage < tabPositions.size) {
-                        TabRowDefaults.SecondaryIndicator(
-                            modifier = Modifier.tabIndicatorOffset(tabPositions[pagerState.currentPage]),
-                            color = if (colonnesAffichees[pagerState.currentPage].isConnu) Color.Black else VoyageurColors.NomCaracteristique
-                        )
-                    }
-                }
-            ) {
-                colonnesAffichees.forEachIndexed { index, col ->
-                    Tab(
-                        selected = pagerState.currentPage == index,
-                        onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
-                        text = {
-                            Text(
-                                text = if (col.isConnu) stringResource(R.string.sorts_connu_titre) else col.titre,
-                                fontFamily = Luminari,
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (col.isConnu) Color.Black else VoyageurColors.NomCaracteristique
-                            )
-                        }
+        ScrollableTabRow(
+            selectedTabIndex = pagerState.currentPage,
+            containerColor = Color.Transparent,
+            contentColor = VoyageurColors.NomCaracteristique,
+            edgePadding = 8.dp,
+            divider = {},
+            indicator = { tabPositions ->
+                if (pagerState.currentPage < tabPositions.size) {
+                    TabRowDefaults.SecondaryIndicator(
+                        modifier = Modifier.tabIndicatorOffset(tabPositions[pagerState.currentPage]),
+                        color = if (colonnesAffichees[pagerState.currentPage].isConnu) Color.Black else VoyageurColors.NomCaracteristique
                     )
                 }
             }
+        ) {
+            colonnesAffichees.forEachIndexed { index, col ->
+                Tab(
+                    selected = pagerState.currentPage == index,
+                    onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
+                    text = {
+                        Text(
+                            text = if (col.isConnu) stringResource(R.string.sorts_connu_titre) else col.titre,
+                            fontFamily = Luminari,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (col.isConnu) Color.Black else VoyageurColors.NomCaracteristique
+                        )
+                    }
+                )
+            }
+        }
 
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.weight(1f).padding(top = 16.dp, bottom = 64.dp)
-            ) { page ->
-                val col = colonnesAffichees[page]
-                LazyColumn(modifier = Modifier.fillMaxSize()) {
-                    if (col.isConnu) {
-                        val grouped = col.sorts.groupBy { it.voie }
-                        grouped.forEach { (voie, sortsDansVoie) ->
-                            item(key = "header_${voie.name}") {
-                                Surface(
-                                    color = VoyageurColors.NomCaracteristique.copy(alpha = 0.05f),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text(
-                                        text = voie.name.lowercase().replaceFirstChar { it.uppercase() },
-                                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
-                                        fontFamily = Luminari,
-                                        fontSize = 18.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Color.Black
-                                    )
-                                }
-                            }
-                            items(sortsDansVoie, key = { it.nom + it.voie.name }) { sort ->
-                                SpellRow(
-                                    sort = sort,
-                                    estAchete = true,
-                                    niveauDraconic = state.niveauxDraconic[sort.voie] ?: -11,
-                                    isConnuColumn = true,
-                                    onClick = { sortSelectionne = sort }
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier
+                .weight(1f)
+                .clipToBounds()
+                .padding(top = 16.dp),
+            verticalAlignment = Alignment.Top
+        ) { page ->
+            val col = colonnesAffichees[page]
+            LazyColumn(modifier = Modifier.fillMaxSize()) {
+                if (col.isConnu) {
+                    val grouped = col.sorts.groupBy { it.voie }
+                    grouped.forEach { (voie, sortsDansVoie) ->
+                        item(key = "header_${voie.name}") {
+                            Surface(
+                                color = VoyageurColors.NomCaracteristique.copy(alpha = 0.05f),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = voie.name.lowercase().replaceFirstChar { it.uppercase() },
+                                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+                                    fontFamily = Luminari,
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.Black
                                 )
-                                HorizontalDivider(color = VoyageurColors.NomCaracteristique.copy(alpha = 0.06f))
                             }
                         }
-                    } else {
-                        items(col.sorts, key = { it.nom + it.voie.name }) { sort ->
-                            val estAchete = (sort.nom to sort.voie) in state.sortsAchetes
-                            val niveauDraconic = state.niveauxDraconic[sort.voie] ?: -11
-                            
+                        items(sortsDansVoie, key = { it.nom + it.voie.name }) { sort ->
                             SpellRow(
                                 sort = sort,
-                                estAchete = estAchete,
-                                niveauDraconic = niveauDraconic,
-                                isConnuColumn = false,
+                                estAchete = true,
+                                niveauDraconic = state.niveauxDraconic[sort.voie] ?: -11,
+                                isConnuColumn = true,
                                 onClick = { sortSelectionne = sort }
                             )
                             HorizontalDivider(color = VoyageurColors.NomCaracteristique.copy(alpha = 0.06f))
                         }
                     }
+                } else {
+                    items(col.sorts, key = { it.nom + it.voie.name }) { sort ->
+                        val estAchete = (sort.nom to sort.voie) in state.sortsAchetes
+                        val niveauDraconic = state.niveauxDraconic[sort.voie] ?: -11
+
+                        SpellRow(
+                            sort = sort,
+                            estAchete = estAchete,
+                            niveauDraconic = niveauDraconic,
+                            isConnuColumn = false,
+                            onClick = { sortSelectionne = sort }
+                        )
+                        HorizontalDivider(color = VoyageurColors.NomCaracteristique.copy(alpha = 0.06f))
+                    }
                 }
             }
         }
 
-        // Sticky footer for points
+        // Sticky footer for points (Bandeau en bas, non superposé)
         Surface(
             color = VoyageurColors.ParcheminBase.copy(alpha = 0.3f),
             shadowElevation = 0.dp,
-            modifier = Modifier.align(Alignment.BottomEnd).fillMaxWidth()
+            modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
                 horizontalAlignment = Alignment.End
             ) {
                 Text(

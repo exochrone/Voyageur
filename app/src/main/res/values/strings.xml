@@ -211,4 +211,5 @@
     <string name="equipement_enc_total">Encombrement total : %1$.1f / %2$.1f</string>
     <string name="equipement_achat_impossible_titre">Achat impossible</string>
     <string name="equipement_fortune_insuffisante">Votre fortune est insuffisante pour cet achat.</string>
+    <string name="sorts_voie_verrouillee">Voie verrouillée par des sorts</string>
 </resources>

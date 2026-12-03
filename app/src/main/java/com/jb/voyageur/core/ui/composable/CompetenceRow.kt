@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -39,6 +40,7 @@ fun CompetenceRow(
     isCustom: Boolean = false,
     onVerrouilleClick: () -> Unit = {},
     onCustomNameClick: () -> Unit = {},
+    niveauArchetypeAtteint: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val view = LocalView.current
@@ -66,7 +68,14 @@ fun CompetenceRow(
         label = "valeurScale"
     )
 
-    val scoreDisplay = if (niveauActuel > 0) "+$niveauActuel" else niveauActuel.toString()
+    val signe = when { niveauActuel > 0 -> "+"; niveauActuel < 0 -> "-"; else -> "" }
+    val nombre = kotlin.math.abs(niveauActuel).toString() + if (niveauArchetypeAtteint) "*" else ""
+    val couleurNiveau = when {
+        isVerrouille -> Color.DarkGray
+        atBorne || isForceRed -> Color.Red
+        niveauActuel == niveauBase -> Color.Black
+        else -> VoyageurColors.ValeurCaracteristique
+    }
 
     Row(
         modifier = modifier
@@ -170,30 +179,40 @@ fun CompetenceRow(
         )
 
         // Score 15% — tap pour saisie manuelle
-        Text(
-            text = scoreDisplay,
-            fontFamily = FontFamily.Serif,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            color = when {
-                isVerrouille -> androidx.compose.ui.graphics.Color.DarkGray
-                atBorne || isForceRed -> androidx.compose.ui.graphics.Color(0xFFFF0000)
-                niveauActuel == niveauBase -> androidx.compose.ui.graphics.Color.Black
-                else -> VoyageurColors.ValeurCaracteristique
-            },
-            textAlign = TextAlign.End,
-            modifier = Modifier
-                .weight(0.15f)
-                .graphicsLayer(scaleX = scale, scaleY = scale)
-                .clickable { if (isVerrouille) onVerrouilleClick() else showSaisieDialog = true }
-        )
+        Box(modifier = Modifier.weight(0.15f), contentAlignment = Alignment.CenterStart) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .wrapContentWidth()
+                    .graphicsLayer(scaleX = scale, scaleY = scale)
+                    .clickable { if (isVerrouille) onVerrouilleClick() else showSaisieDialog = true }
+            ) {
+                Text(
+                    text = signe,
+                    modifier = Modifier.width(12.dp),
+                    textAlign = TextAlign.Center,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = couleurNiveau
+                )
+                Text(
+                    text = nombre,
+                    textAlign = TextAlign.Start,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = couleurNiveau
+                )
+            }
+        }
 
         // Points dépensés 15%
         Text(
             text = if (coutCumule > 0) "$coutCumule" else "",
             fontFamily = FontFamily.Default,
             fontSize = 10.sp,
-            color = androidx.compose.ui.graphics.Color(0xFF808080),
+            color = Color(0xFF808080),
             textAlign = TextAlign.End,
             modifier = Modifier.weight(0.15f)
         )
