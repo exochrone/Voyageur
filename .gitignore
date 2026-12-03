@@ -28,5 +28,6 @@ google-services.json
 
 # Dossier .idea plus complet
 .idea/
-
+/app/src/main/assets/fiche - Copie.pdf
+/app/src/main/assets/fiche.pdf.old
 /app/release
