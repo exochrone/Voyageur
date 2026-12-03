@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -309,6 +310,7 @@ fun SectionDescription(
                 OutlinedTextField(
                     value = tempValeur,
                     onValueChange = { tempValeur = it },
+                    textStyle = TextStyle(fontFamily = FontFamily.Serif),
                     keyboardOptions = if (isNumeric) KeyboardOptions(keyboardType = KeyboardType.Number) else KeyboardOptions.Default,
                     modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
                 )

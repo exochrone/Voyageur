@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -160,6 +161,7 @@ fun CompetencesScreen(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
+                    textStyle = TextStyle(fontFamily = FontFamily.Serif),
                     label = { Text("Nom de la compétence") },
                     singleLine = true
                 )
@@ -191,6 +193,7 @@ fun CompetencesScreen(
                     OutlinedTextField(
                         value = newName,
                         onValueChange = { newName = it },
+                        textStyle = TextStyle(fontFamily = FontFamily.Serif),
                         label = { Text("Renommer") },
                         singleLine = true
                     )

@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
@@ -441,6 +442,7 @@ fun MainScreen(
                     OutlinedTextField(
                         value = tempName,
                         onValueChange = { tempName = it },
+                        textStyle = TextStyle(fontFamily = FontFamily.Serif),
                         modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
                     )
                 },

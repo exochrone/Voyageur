@@ -16,29 +16,23 @@ val HeuresDraconiques = FontFamily(
     Font(R.font.heures_draconiques, FontWeight.Normal)
 )
 
-// Set of Material typography styles to start with
-val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
+// Set of Material typography styles to start with, all using FontFamily.Serif
+val Typography = Typography().let { defaultTypography ->
+    Typography(
+        displayLarge = defaultTypography.displayLarge.copy(fontFamily = FontFamily.Serif),
+        displayMedium = defaultTypography.displayMedium.copy(fontFamily = FontFamily.Serif),
+        displaySmall = defaultTypography.displaySmall.copy(fontFamily = FontFamily.Serif),
+        headlineLarge = defaultTypography.headlineLarge.copy(fontFamily = FontFamily.Serif),
+        headlineMedium = defaultTypography.headlineMedium.copy(fontFamily = FontFamily.Serif),
+        headlineSmall = defaultTypography.headlineSmall.copy(fontFamily = FontFamily.Serif),
+        titleLarge = defaultTypography.titleLarge.copy(fontFamily = FontFamily.Serif),
+        titleMedium = defaultTypography.titleMedium.copy(fontFamily = FontFamily.Serif),
+        titleSmall = defaultTypography.titleSmall.copy(fontFamily = FontFamily.Serif),
+        bodyLarge = defaultTypography.bodyLarge.copy(fontFamily = FontFamily.Serif),
+        bodyMedium = defaultTypography.bodyMedium.copy(fontFamily = FontFamily.Serif),
+        bodySmall = defaultTypography.bodySmall.copy(fontFamily = FontFamily.Serif),
+        labelLarge = defaultTypography.labelLarge.copy(fontFamily = FontFamily.Serif),
+        labelMedium = defaultTypography.labelMedium.copy(fontFamily = FontFamily.Serif),
+        labelSmall = defaultTypography.labelSmall.copy(fontFamily = FontFamily.Serif)
     )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
-)
+}
