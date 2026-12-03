@@ -107,9 +107,9 @@ fun MainScreen(
     val widthSizeClass = LocalWindowWidthSizeClass.current
 
     val drawerWidth = when (widthSizeClass) {
-        WindowWidthSizeClass.Expanded -> 320.dp
-        WindowWidthSizeClass.Medium -> 300.dp
-        else -> 240.dp
+        WindowWidthSizeClass.Expanded -> 340.dp
+        WindowWidthSizeClass.Medium -> 320.dp
+        else -> 280.dp
     }
 
     LaunchedEffect(isVoyageurValide) {
@@ -183,9 +183,9 @@ fun MainScreen(
     val drawerColors = NavigationDrawerItemDefaults.colors(
         selectedContainerColor = VoyageurColors.DialogText,
         unselectedContainerColor = Color.Transparent,
-        selectedTextColor = Color.Black,
+        selectedTextColor = VoyageurColors.DialogBackground,
         unselectedTextColor = VoyageurColors.DialogText,
-        selectedIconColor = Color.Black,
+        selectedIconColor = VoyageurColors.DialogBackground,
         unselectedIconColor = VoyageurColors.DialogText
     )
 
