@@ -327,11 +327,16 @@ fun SectionDescription(
                     onValueChange = { tempValeur = it },
                     textStyle = TextStyle(fontFamily = NotoSerif),
                     colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = VoyageurColors.DialogBackground,
+                        unfocusedContainerColor = VoyageurColors.DialogBackground,
+                        disabledContainerColor = VoyageurColors.DialogBackground,
                         focusedBorderColor = VoyageurColors.DialogText,
                         unfocusedBorderColor = VoyageurColors.DialogText,
                         focusedLabelColor = VoyageurColors.DialogText,
                         unfocusedLabelColor = VoyageurColors.DialogText,
-                        cursorColor = VoyageurColors.DialogText
+                        cursorColor = VoyageurColors.DialogText,
+                        focusedTextColor = VoyageurColors.DialogText,
+                        unfocusedTextColor = VoyageurColors.DialogText
                     ),
                     keyboardOptions = if (isNumeric) KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done) else KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { valider() }),
