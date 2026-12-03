@@ -89,7 +89,7 @@ class SortsViewModel @Inject constructor(
             }
         }
 
-        val pointsRestants = calculPointsRestants(voyageur)
+        val pointsRestants = voyageur.calculerPointsRestantsCompetences()
 
         return SortsUiState.Success(
             colonnes = colonnes,
@@ -99,20 +99,6 @@ class SortsViewModel @Inject constructor(
             sortsAchetes = sortsAchetesInfos,
             hautRevant = voyageur.hautRevant
         )
-    }
-
-    private fun calculPointsRestants(voyageur: Voyageur): Int {
-        val pointsDraconic = voyageur.draconic.pointsTotal()
-        val pointsCompetences = voyageur.competences.entries.sumOf { (nom, niveau) ->
-            val famille = CatalogueCompetences.toutes
-                .find { it.nom == nom }?.famille ?: return@sumOf 0
-            CoutCompetence.coutCumule(famille.base, niveau)
-        }
-        val pointsTroncs = voyageur.troncCorps.coutTotal() + voyageur.troncArmes.coutTotal()
-        
-        val pointsSorts = voyageur.sorts.sumOf { it.coutPaye }
-
-        return 3000 - pointsDraconic - pointsCompetences - pointsTroncs - pointsSorts
     }
 }
 

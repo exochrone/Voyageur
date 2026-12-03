@@ -115,7 +115,7 @@ class ArchetypeViewModel @Inject constructor(
 
                 // Avancement automatique si le niveau est épuisé
                 val voyageurMaj = voyageurRepository.charger(voyageurId) ?: return@launch
-                val restants = calcQuantitesRestantes(voyageurMaj.archetype)
+                val restants = voyageurMaj.archetype.calculerQuantitesRestantes()
                 if ((restants[niveauAAttribuer] ?: 0) <= 0) {
                     val plusBas = restants.entries
                         .filter { it.key < niveauAAttribuer && it.value > 0 }
@@ -131,7 +131,7 @@ class ArchetypeViewModel @Inject constructor(
     }
 
     private fun Voyageur.toArchetypeUiState(niveauSelectionne: Int): ArchetypeUiState.Success {
-        val quantitesRestantes = calcQuantitesRestantes(archetype)
+        val quantitesRestantes = archetype.calculerQuantitesRestantes()
         val estComplet         = archetype.estComplet()
 
         // Extract custom skills and group them by family
@@ -218,19 +218,6 @@ private fun getNiveauActuel(voyageur: Voyageur, key: String): Int {
     }
 
     return voyageur.competences[key] ?: base
-}
-
-/** Calcule pour chaque niveau le nombre d'attributions restantes. */
-private fun calcQuantitesRestantes(archetype: Archetype): Map<Int, Int> {
-    val utilises = archetype.niveaux.values
-        .groupingBy { it }
-        .eachCount()
-
-    return Archetype.NIVEAUX_DISPONIBLES
-        .filterKeys { it > 0 }
-        .mapValues { (niveau, total) ->
-            (total - (utilises[niveau] ?: 0)).coerceAtLeast(0)
-        }
 }
 
 sealed interface ArchetypeUiState {

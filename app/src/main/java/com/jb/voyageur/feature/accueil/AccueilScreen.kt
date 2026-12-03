@@ -74,7 +74,7 @@ fun AccueilContent(
     onCreerVoyageur: () -> Unit,
     onOuvrirFiche: () -> Unit
 ) {
-    ParcheminBackground(scrollable = true) {
+    ParcheminBackground(scrollable = false) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -90,7 +90,7 @@ fun AccueilContent(
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Creation de personnages\npour Rêve de Dragon",
+                text = stringResource(R.string.accueil_sous_titre),
                 fontFamily = FontFamily.Serif,
                 fontSize = 18.sp,
                 textAlign = TextAlign.Center

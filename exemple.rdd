@@ -1,0 +1,281 @@
+{
+  "nom": "",
+  "hautRevant": false,
+  "sexe": "HOMME",
+  "age": 20,
+  "tailleCm": 177,
+  "poidsKg": 70,
+  "cheveux": "",
+  "yeux": "",
+  "signeParticulier": "",
+  "lateralite": "DROITIER",
+  "heureNaissance": "VAISSEAU",
+  "caracteristiques": {
+    "agilite": 10,
+    "apparence": 10,
+    "chance": 10,
+    "constitution": 10,
+    "dexterite": 10,
+    "empathie": 10,
+    "force": 10,
+    "intellect": 10,
+    "odoGout": 10,
+    "ouie": 10,
+    "reve": 10,
+    "taille": 10,
+    "volonte": 10,
+    "vue": 10
+  },
+  "beaute": 10,
+  "competences": {},
+  "troncCorps": {
+    "membreAncreCommun": null,
+    "membres": [
+      "Corps à corps",
+      "Dague de mêlée",
+      "Esquive"
+    ],
+    "niveauBase": -6,
+    "niveauCommun": -6,
+    "niveauxIndividuels": {},
+    "nom": "TroncCorps"
+  },
+  "troncArmes": {
+    "membreAncreCommun": null,
+    "membres": [
+      "Épée à une main",
+      "Épée à deux mains",
+      "Hache à une main",
+      "Hache à deux mains",
+      "Masse à une main",
+      "Masse à deux mains",
+      "Lance"
+    ],
+    "niveauBase": -6,
+    "niveauCommun": -6,
+    "niveauxIndividuels": {},
+    "nom": "TroncArmes"
+  },
+  "draconic": {
+    "hypnos": -11,
+    "narcos": -11,
+    "oniros": -11,
+    "thanatos": -11
+  },
+  "fortune": 446,
+  "equipement": [
+    {
+      "encombrementUnitaire": 0.3,
+      "nom": "Pourpoint de cuir souple",
+      "prixUnitaire": 200,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.4,
+      "nom": "Cotte de cuir souple",
+      "prixUnitaire": 200,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.2,
+      "nom": "Culottes de cuir souple",
+      "prixUnitaire": 200,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.1,
+      "nom": "Sac en jute 50 litres",
+      "prixUnitaire": 8,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Sac en jute 20 litres",
+      "prixUnitaire": 4,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.2,
+      "nom": "Pourpoint de drap matelassé",
+      "prixUnitaire": 100,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.3,
+      "nom": "Cotte de drap matelassé",
+      "prixUnitaire": 100,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "1m² soie ou velours",
+      "prixUnitaire": 300,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Chemise de soie",
+      "prixUnitaire": 600,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.1,
+      "nom": "Bougie de cire (2 heures)",
+      "prixUnitaire": 5,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.3,
+      "nom": "Torche (1/2 heure)",
+      "prixUnitaire": 2,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.1,
+      "nom": "Fiole de grés (20cl)",
+      "prixUnitaire": 10,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Fiole en verre (20cl)",
+      "prixUnitaire": 20,
+      "quantite": 7
+    },
+    {
+      "encombrementUnitaire": 0.3,
+      "nom": "Mortier en marbre",
+      "prixUnitaire": 20,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 1.0,
+      "nom": "Hachette",
+      "prixUnitaire": 400,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.5,
+      "nom": "Grappin",
+      "prixUnitaire": 200,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 1.0,
+      "nom": "Pelle",
+      "prixUnitaire": 100,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Brosse à cheveux",
+      "prixUnitaire": 100,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Peigne en corne",
+      "prixUnitaire": 40,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Parchemin (1 feuille)",
+      "prixUnitaire": 20,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.1,
+      "nom": "Encre (20cl)",
+      "prixUnitaire": 10,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Flûte à bec",
+      "prixUnitaire": 100,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Provisions cuites (1 sust)",
+      "prixUnitaire": 2,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Vin (20 cl F-2)",
+      "prixUnitaire": 1,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Fausse suppure (1 brin)",
+      "prixUnitaire": 2,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Suppure (1 brin)",
+      "prixUnitaire": 3,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Herbe de lune (7 brins)",
+      "prixUnitaire": 100,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Mercurion",
+      "prixUnitaire": 2,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Bitume de camphre",
+      "prixUnitaire": 200,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Gelée royale",
+      "prixUnitaire": 20,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Candique (1 pépin)",
+      "prixUnitaire": 2,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Boralm (1 pépin)",
+      "prixUnitaire": 3,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.5,
+      "nom": "Dague",
+      "prixUnitaire": 300,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 0.0,
+      "nom": "Fronde",
+      "prixUnitaire": 60,
+      "quantite": 1
+    },
+    {
+      "encombrementUnitaire": 2.0,
+      "nom": "Armure cuir épais",
+      "prixUnitaire": 1000,
+      "quantite": 1
+    }
+  ],
+  "archetype": {
+    "niveaux": {}
+  }
+}

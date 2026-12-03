@@ -41,6 +41,27 @@ data class Voyageur(
 enum class Sexe { HOMME, FEMME }
 enum class Lateralite { DROITIER, GAUCHER }
 
+val Voyageur.pointsRestantsCaracteristiques: Int get() {
+    val pointsBeaute = (beaute - 10).coerceAtLeast(0)
+    return 160 - caracteristiques.pointsTotal - pointsBeaute
+}
+
+fun Voyageur.calculerPointsRestantsCompetences(): Int {
+    val pointsDraconic = draconic.pointsTotal()
+    val pointsCompetences = competences.entries.sumOf { (key, niveau) ->
+        val famille = if (key.startsWith("CUSTOM:")) {
+            val familleName = key.split(":")[1]
+            try { FamilleCompetence.valueOf(familleName) } catch (e: Exception) { return@sumOf 0 }
+        } else {
+            CatalogueCompetences.toutes.find { it.nom == key }?.famille ?: return@sumOf 0
+        }
+        CoutCompetence.coutCumule(famille.base, niveau)
+    }
+    val pointsTroncs = troncCorps.coutTotal() + troncArmes.coutTotal()
+    val pointsSorts = sorts.sumOf { it.coutPaye }
+    return 3000 - pointsDraconic - pointsCompetences - pointsTroncs - pointsSorts
+}
+
 enum class HeureNaissance(val symbole: Char, val label: String) {
     VAISSEAU('a', "Vaisseau"),
     SIRENE('b', "Sirène"),

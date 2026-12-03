@@ -1,0 +1,30 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+# Kotlin DSL build cache
+*.kotlin-tooling-metadata
+
+# KSP (remplace kapt)
+/app/build
+
+# Fichiers de keystore (ne jamais versionner)
+*.jks
+*.keystore
+
+# Fichiers de configuration locale sensibles
+google-services.json
+
+# Dossier .idea plus complet
+.idea/

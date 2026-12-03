@@ -18,6 +18,7 @@ import com.jb.voyageur.core.domain.model.fatigue
 import com.jb.voyageur.core.domain.model.lancer
 import com.jb.voyageur.core.domain.model.melee
 import com.jb.voyageur.core.domain.model.pointsDeVie
+import com.jb.voyageur.core.domain.model.pointsRestantsCaracteristiques
 import com.jb.voyageur.core.domain.model.pointsTotal
 import com.jb.voyageur.core.domain.model.seuilConstitution
 import com.jb.voyageur.core.domain.model.sustentation
@@ -241,7 +242,6 @@ data class ConfirmationHautRevant(
 )
 
 private fun Voyageur.toCaracteristiquesUiState(): CaracteristiquesUiState.Success {
-    val pointsBeaute = (beaute - 10).coerceAtLeast(0)
     val aDesSorts = hautRevant
     return CaracteristiquesUiState.Success(
         nom = nom,
@@ -258,7 +258,7 @@ private fun Voyageur.toCaracteristiquesUiState(): CaracteristiquesUiState.Succes
         beaute = beaute,
         hautRevant = hautRevant,
         aDesSortsAccessibles = aDesSorts,
-        pointsRestants = 160 - caracteristiques.pointsTotal - pointsBeaute,
+        pointsRestants = pointsRestantsCaracteristiques,
         derobee = caracteristiques.derobee,
         melee = caracteristiques.melee,
         tir = caracteristiques.tir,

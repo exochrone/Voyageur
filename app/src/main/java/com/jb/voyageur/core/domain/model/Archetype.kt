@@ -16,6 +16,13 @@ data class Archetype(
         return niveaux.size >= totalAttribue
     }
 
+    fun calculerQuantitesRestantes(): Map<Int, Int> {
+        val utilises = niveaux.values.groupingBy { it }.eachCount()
+        return NIVEAUX_DISPONIBLES
+            .filterKeys { it > 0 }
+            .mapValues { (niveau, total) -> (total - (utilises[niveau] ?: 0)).coerceAtLeast(0) }
+    }
+
     companion object {
         // Table de répartition immuable
         val NIVEAUX_DISPONIBLES: Map<Int, Int> = mapOf(
