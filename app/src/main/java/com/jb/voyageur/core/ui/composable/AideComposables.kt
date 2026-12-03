@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -34,16 +35,17 @@ fun InfoAideContent(
                 fontFamily = NotoSerif,
                 fontSize = 16.sp,
                 lineHeight = 22.sp,
-                color = VoyageurColors.DialogText
+                color = Color.Black
             )
             mentions.forEach { mention ->
+                val mentionColor = if (mention == "* Niveau d'archétype atteint") VoyageurColors.DialogText else Color.Black
                 Text(
                     text = mention,
                     fontFamily = NotoSerif,
                     fontSize = 13.sp,
                     lineHeight = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = VoyageurColors.DialogText
+                    color = mentionColor
                 )
             }
         }

@@ -12,6 +12,7 @@ import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -565,10 +566,10 @@ fun ZoneAide(
                 Text(text = aide.titre, fontFamily = NotoSerif, fontSize = 24.sp, color = VoyageurColors.DialogText)
                 if (aide.description.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
-                    Text(text = aide.description, fontFamily = NotoSerif, fontSize = 16.sp, color = VoyageurColors.DialogText)
+                    Text(text = aide.description, fontFamily = NotoSerif, fontSize = 16.sp, color = Color.Black)
                 }
             } else {
-                Text(text = stringResource(R.string.aide_invitation), color = VoyageurColors.DialogText)
+                Text(text = stringResource(R.string.aide_invitation), color = Color.Black)
             }
         }
     }
