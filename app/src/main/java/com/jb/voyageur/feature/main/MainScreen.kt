@@ -143,6 +143,7 @@ fun MainScreen(
 
     if (pdfExportState is PdfExportState.Error) {
         AlertDialog(
+        containerColor = VoyageurColors.DialogBackground,
             onDismissRequest = viewModel::onPdfExportConsumed,
             title = { Text(stringResource(R.string.pdf_export_erreur_titre)) },
             text = { Text((pdfExportState as PdfExportState.Error).message) },
@@ -444,6 +445,7 @@ fun MainScreen(
                 showRenameDialog = false
             }
             AlertDialog(
+        containerColor = VoyageurColors.DialogBackground,
                 onDismissRequest = { showRenameDialog = false },
                 title = { Text(stringResource(R.string.description_nom_voyageur)) },
                 text = {
@@ -478,6 +480,7 @@ fun MainScreen(
 
         if (showRetourConfirmation) {
             AlertDialog(
+        containerColor = VoyageurColors.DialogBackground,
                 onDismissRequest = { showRetourConfirmation = false },
                 title = { Text(stringResource(R.string.retour_confirmation_titre)) },
                 text = { Text(stringResource(R.string.retour_confirmation_message)) },

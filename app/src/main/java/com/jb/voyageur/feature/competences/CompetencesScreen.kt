@@ -144,6 +144,7 @@ fun CompetencesScreen(
 
     if (archetypeCompletAlerte) {
         AlertDialog(
+        containerColor = VoyageurColors.DialogBackground,
             onDismissRequest = viewModel::effacerAlerteArchetype,
             title = { Text("Création impossible") },
             text = { Text("L'archétype est terminé : impossible de créer une compétence.") },
@@ -164,6 +165,7 @@ fun CompetencesScreen(
             }
         }
         AlertDialog(
+        containerColor = VoyageurColors.DialogBackground,
             onDismissRequest = { showAddCustomDialog = null },
             title = { Text("Nouvelle compétence") },
             text = {
@@ -205,6 +207,7 @@ fun CompetencesScreen(
             }
         }
         AlertDialog(
+        containerColor = VoyageurColors.DialogBackground,
             onDismissRequest = { showManageCustomDialog = null },
             title = { Text("Gérer la compétence") },
             text = {
@@ -275,6 +278,7 @@ fun CompetencesScreen(
 
     messageDraconicBloque?.let { msg ->
         AlertDialog(
+        containerColor = VoyageurColors.DialogBackground,
             onDismissRequest = viewModel::effacerMessageDraconic,
             title = { Text(stringResource(R.string.competences_modif_impossible_titre)) },
             text = { Text(msg) },

@@ -10,4 +10,5 @@ object VoyageurColors {
     val FibreClaire = Color(0xFFD4A853)
     val FibreFoncee = Color(0xFF8B6914)
     val DialogText = Color(0xFF6A5244)
+    val DialogBackground = Color(0xFFE7E0D6)
 }

@@ -62,6 +62,7 @@ fun SaisieNumerique(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = VoyageurColors.DialogBackground,
         title = { Text(titre) },
         text = {
             Row(

@@ -70,6 +70,7 @@ fun SortsScreen(
 
     messageErreur?.let { resId ->
         AlertDialog(
+        containerColor = VoyageurColors.DialogBackground,
             onDismissRequest = viewModel::effacerErreur,
             title = { Text(stringResource(R.string.sorts_achat_impossible_titre)) },
             text = { Text(stringResource(resId)) },
@@ -292,6 +293,7 @@ fun AchatSortDialog(
     val coutTotal = coutBase + supplement
 
     AlertDialog(
+        containerColor = VoyageurColors.DialogBackground,
         onDismissRequest = onDismiss,
         title = { 
             Text(

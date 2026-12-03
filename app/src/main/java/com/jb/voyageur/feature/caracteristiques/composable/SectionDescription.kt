@@ -317,6 +317,7 @@ fun SectionDescription(
 
         AlertDialog(
             onDismissRequest = { editChamp = null },
+            containerColor = VoyageurColors.DialogBackground,
             title = { Text(stringResource(R.string.dialog_edit_title, dialogTitle)) },
             text = {
                 OutlinedTextField(

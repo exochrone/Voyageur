@@ -69,6 +69,7 @@ fun EquipementScreen(
     messageErreur?.let { resId ->
         AlertDialog(
             onDismissRequest = viewModel::effacerErreur,
+            containerColor = VoyageurColors.DialogBackground,
             title = { Text(stringResource(R.string.equipement_achat_impossible_titre)) },
             text  = { Text(stringResource(resId)) },
             confirmButton = {

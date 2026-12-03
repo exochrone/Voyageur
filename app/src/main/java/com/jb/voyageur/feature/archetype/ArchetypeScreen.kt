@@ -69,6 +69,7 @@ fun ArchetypeScreen(
     errorDialog?.let { message ->
         AlertDialog(
             onDismissRequest = viewModel::dismissError,
+            containerColor = VoyageurColors.DialogBackground,
             title = { Text("Attribution impossible", fontFamily = NotoSerif, fontWeight = FontWeight.Bold) },
             text = { Text(message, fontFamily = NotoSerif) },
             confirmButton = {

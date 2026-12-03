@@ -17,29 +17,34 @@ fun InfoAideContent(
     mentions: List<String> = emptyList(),
     modifier: Modifier = Modifier
 ) {
-    Column(modifier.padding(16.dp)) {
-        Text(
-            text = titre,
-            fontFamily = NotoSerif,
-            fontSize = 24.sp,
-            color = MaterialTheme.colorScheme.primary
-        )
-        Spacer(Modifier.height(12.dp))
-        Text(
-            text = description,
-            fontFamily = NotoSerif,
-            fontSize = 16.sp,
-            lineHeight = 22.sp
-        )
-        mentions.forEach { mention ->
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        color = VoyageurColors.DialogBackground
+    ) {
+        Column(Modifier.padding(16.dp)) {
             Text(
-                text = mention,
+                text = titre,
                 fontFamily = NotoSerif,
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
-                fontWeight = FontWeight.Bold,
-                color = VoyageurColors.DialogText
+                fontSize = 24.sp,
+                color = MaterialTheme.colorScheme.primary
             )
+            Spacer(Modifier.height(12.dp))
+            Text(
+                text = description,
+                fontFamily = NotoSerif,
+                fontSize = 16.sp,
+                lineHeight = 22.sp
+            )
+            mentions.forEach { mention ->
+                Text(
+                    text = mention,
+                    fontFamily = NotoSerif,
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = VoyageurColors.DialogText
+                )
+            }
         }
     }
 }
@@ -55,7 +60,8 @@ fun AideBottomSheet(
     val sheetState = rememberModalBottomSheetState()
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState
+        sheetState = sheetState,
+        containerColor = VoyageurColors.DialogBackground
     ) {
         InfoAideContent(titre = titre, description = description, mentions = mentions)
         Spacer(Modifier.height(32.dp))

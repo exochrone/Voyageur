@@ -57,6 +57,7 @@ fun CaracteristiquesScreen(
         }
         AlertDialog(
             onDismissRequest = viewModel::annulerChangementHautRevant,
+            containerColor = VoyageurColors.DialogBackground,
             title = { Text(stringResource(R.string.vrai_revant_confirmation_titre)) },
             text = { Text(stringResource(R.string.vrai_revant_confirmation_message, displayedName)) },
             confirmButton = {
@@ -539,23 +540,28 @@ fun ZoneAide(
     provider: AideCaracteristiqueProvider,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier
-            .padding(16.dp)
-            .verticalScroll(rememberScrollState())
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        color = VoyageurColors.DialogBackground
     ) {
-        if (champAide != null) {
-            val context = LocalContext.current
-            val aide = remember(champAide) {
-                provider.pour(champAide, context.resources)
+        Column(
+            Modifier
+                .padding(16.dp)
+                .verticalScroll(rememberScrollState())
+        ) {
+            if (champAide != null) {
+                val context = LocalContext.current
+                val aide = remember(champAide) {
+                    provider.pour(champAide, context.resources)
+                }
+                Text(text = aide.titre, fontFamily = NotoSerif, fontSize = 24.sp)
+                if (aide.description.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(text = aide.description, fontFamily = NotoSerif, fontSize = 16.sp)
+                }
+            } else {
+                Text(text = stringResource(R.string.aide_invitation))
             }
-            Text(text = aide.titre, fontFamily = NotoSerif, fontSize = 24.sp)
-            if (aide.description.isNotEmpty()) {
-                Spacer(Modifier.height(8.dp))
-                Text(text = aide.description, fontFamily = NotoSerif, fontSize = 16.sp)
-            }
-        } else {
-            Text(text = stringResource(R.string.aide_invitation))
         }
     }
 }
@@ -570,7 +576,8 @@ fun AideBottomSheet(
     val sheetState = rememberModalBottomSheetState()
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState
+        sheetState = sheetState,
+        containerColor = VoyageurColors.DialogBackground
     ) {
         ZoneAide(champAide = champAide, provider = provider)
         Spacer(Modifier.height(24.dp))
