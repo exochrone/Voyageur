@@ -4,6 +4,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
@@ -20,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.font.FontWeight
 import com.jb.voyageur.core.ui.theme.NotoSerif
 import androidx.compose.ui.text.style.TextAlign
@@ -154,6 +157,12 @@ fun CompetencesScreen(
 
     showAddCustomDialog?.let { (famille, index) ->
         var name by remember { mutableStateOf("") }
+        val validerAdd = {
+            if (name.isNotBlank()) {
+                viewModel.ajouterCompetenceCustom(famille, index, name)
+                showAddCustomDialog = null
+            }
+        }
         AlertDialog(
             onDismissRequest = { showAddCustomDialog = null },
             title = { Text("Nouvelle compétence") },
@@ -163,17 +172,14 @@ fun CompetencesScreen(
                     onValueChange = { name = it },
                     textStyle = TextStyle(fontFamily = NotoSerif),
                     label = { Text("Nom de la compétence") },
-                    singleLine = true
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { validerAdd() })
                 )
             },
             confirmButton = {
                 TextButton(
-                    onClick = {
-                        if (name.isNotBlank()) {
-                            viewModel.ajouterCompetenceCustom(famille, index, name)
-                            showAddCustomDialog = null
-                        }
-                    },
+                    onClick = { validerAdd() },
                     enabled = name.isNotBlank()
                 ) { Text(stringResource(R.string.valider)) }
             },
@@ -185,6 +191,12 @@ fun CompetencesScreen(
 
     showManageCustomDialog?.let { item ->
         var newName by remember { mutableStateOf(item.competence.nom) }
+        val validerRename = {
+            if (newName.isNotBlank() && newName != item.competence.nom) {
+                item.customKey?.let { viewModel.renommerCompetenceCustom(it, newName) }
+                showManageCustomDialog = null
+            }
+        }
         AlertDialog(
             onDismissRequest = { showManageCustomDialog = null },
             title = { Text("Gérer la compétence") },
@@ -195,7 +207,9 @@ fun CompetencesScreen(
                         onValueChange = { newName = it },
                         textStyle = TextStyle(fontFamily = NotoSerif),
                         label = { Text("Renommer") },
-                        singleLine = true
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { validerRename() })
                     )
                 }
             },
@@ -207,12 +221,7 @@ fun CompetencesScreen(
                     }) { Text("Supprimer", color = Color.Red) }
                     
                     TextButton(
-                        onClick = {
-                            if (newName.isNotBlank() && newName != item.competence.nom) {
-                                item.customKey?.let { viewModel.renommerCompetenceCustom(it, newName) }
-                                showManageCustomDialog = null
-                            }
-                        },
+                        onClick = { validerRename() },
                         enabled = newName.isNotBlank()
                     ) { Text(stringResource(R.string.valider)) }
                 }

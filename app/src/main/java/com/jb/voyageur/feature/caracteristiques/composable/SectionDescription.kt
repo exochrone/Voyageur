@@ -3,6 +3,7 @@ package com.jb.voyageur.feature.caracteristiques.composable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -17,6 +18,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.jb.voyageur.core.ui.theme.NotoSerif
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
@@ -303,6 +305,16 @@ fun SectionDescription(
             else -> stringResource(getLabelRes(champ))
         }
 
+        val valider = {
+            val text = tempValeur.text
+            when (champ) {
+                ChampDescription.TAILLE_CM -> text.toIntOrNull()?.let { onTailleCmSaisie(it) }
+                ChampDescription.POIDS_KG -> text.toIntOrNull()?.let { onPoidsSaisi(it) }
+                else -> onDescriptionChange(champ, text)
+            }
+            editChamp = null
+        }
+
         AlertDialog(
             onDismissRequest = { editChamp = null },
             title = { Text(stringResource(R.string.dialog_edit_title, dialogTitle)) },
@@ -311,20 +323,13 @@ fun SectionDescription(
                     value = tempValeur,
                     onValueChange = { tempValeur = it },
                     textStyle = TextStyle(fontFamily = NotoSerif),
-                    keyboardOptions = if (isNumeric) KeyboardOptions(keyboardType = KeyboardType.Number) else KeyboardOptions.Default,
+                    keyboardOptions = if (isNumeric) KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done) else KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { valider() }),
                     modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
-                    val text = tempValeur.text
-                    when (champ) {
-                        ChampDescription.TAILLE_CM -> text.toIntOrNull()?.let { onTailleCmSaisie(it) }
-                        ChampDescription.POIDS_KG -> text.toIntOrNull()?.let { onPoidsSaisi(it) }
-                        else -> onDescriptionChange(champ, text)
-                    }
-                    editChamp = null
-                }) { Text(stringResource(R.string.valider)) }
+                TextButton(onClick = { valider() }) { Text(stringResource(R.string.valider)) }
             },
             dismissButton = {
                 TextButton(onClick = { editChamp = null }) { Text(stringResource(R.string.annuler)) }

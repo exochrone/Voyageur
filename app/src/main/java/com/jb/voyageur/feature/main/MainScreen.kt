@@ -9,6 +9,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
@@ -435,6 +438,10 @@ fun MainScreen(
                 mutableStateOf(TextFieldValue(text = voyageurNom, selection = TextRange(0, voyageurNom.length)))
             }
             val focusRequester = remember { FocusRequester() }
+            val valider = {
+                viewModel.onRename(tempName.text)
+                showRenameDialog = false
+            }
             AlertDialog(
                 onDismissRequest = { showRenameDialog = false },
                 title = { Text(stringResource(R.string.description_nom_voyageur)) },
@@ -443,14 +450,14 @@ fun MainScreen(
                         value = tempName,
                         onValueChange = { tempName = it },
                         textStyle = TextStyle(fontFamily = NotoSerif),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { valider() }),
                         modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
                     )
                 },
                 confirmButton = {
-                    TextButton(onClick = {
-                        viewModel.onRename(tempName.text)
-                        showRenameDialog = false
-                    }) { Text(stringResource(R.string.valider)) }
+                    TextButton(onClick = { valider() }) { Text(stringResource(R.string.valider)) }
                 },
                 dismissButton = {
                     TextButton(onClick = { showRenameDialog = false }) { Text(stringResource(R.string.annuler)) }

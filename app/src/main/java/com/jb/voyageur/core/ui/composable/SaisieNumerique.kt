@@ -1,6 +1,7 @@
 package com.jb.voyageur.core.ui.composable
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
@@ -13,6 +14,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import com.jb.voyageur.R
@@ -33,6 +35,15 @@ fun SaisieNumerique(
     }
     val focusRequester = remember { FocusRequester() }
 
+    val valider = {
+        val valeurSaisie = textFieldValue.text.toIntOrNull()
+        if (valeurSaisie != null) {
+            onValider(valeurSaisie.coerceIn(min, max))
+        } else {
+            onValider(valeurInitiale)
+        }
+    }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(titre) },
@@ -41,21 +52,15 @@ fun SaisieNumerique(
                 value = textFieldValue,
                 onValueChange = { textFieldValue = it },
                 textStyle = TextStyle(fontFamily = NotoSerif),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { valider() }),
                 modifier = Modifier
                     .fillMaxWidth()
                     .focusRequester(focusRequester)
             )
         },
         confirmButton = {
-            TextButton(onClick = {
-                val valeurSaisie = textFieldValue.text.toIntOrNull()
-                if (valeurSaisie != null) {
-                    onValider(valeurSaisie.coerceIn(min, max))
-                } else {
-                    onValider(valeurInitiale)
-                }
-            }) {
+            TextButton(onClick = { valider() }) {
                 Text(stringResource(R.string.valider))
             }
         },
