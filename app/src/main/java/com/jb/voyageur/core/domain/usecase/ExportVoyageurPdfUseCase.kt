@@ -87,6 +87,8 @@ class ExportVoyageurPdfUseCase @Inject constructor(
             form.setField("40", caracs.tir.toString())
             form.setField("41", caracs.lancer.toString())
             form.setField("42", caracs.derobee.toString())
+            form.setField("43", caracs.pointsDeVie.toString())
+            form.setField("44", caracs.endurance.toString())
 
             // ── Points et seuils ─────────────────────────────────────
             form.setField("145", caracs.sust.toString())
