@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,6 +29,7 @@ import com.jb.voyageur.core.ui.composable.BarreNavigationEcran
 import com.jb.voyageur.core.ui.composable.ParcheminBackground
 import com.jb.voyageur.core.ui.navigation.EcranCreation
 import com.jb.voyageur.core.ui.theme.Luminari
+import com.jb.voyageur.core.ui.theme.NotoSerif
 import com.jb.voyageur.core.ui.theme.VoyageurColors
 
 @Composable
@@ -51,7 +51,7 @@ fun ArchetypeScreen(
             ArchetypeUiState.Error -> {
                 // La redirection est gérée par le MainScreen via MainViewModel
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(text = "Erreur de chargement...", fontFamily = FontFamily.Serif)
+                    Text(text = "Erreur de chargement...", fontFamily = NotoSerif)
                 }
             }
             is ArchetypeUiState.Success -> {
@@ -68,8 +68,8 @@ fun ArchetypeScreen(
     errorDialog?.let { message ->
         AlertDialog(
             onDismissRequest = viewModel::dismissError,
-            title = { Text("Attribution impossible", fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold) },
-            text = { Text(message, fontFamily = FontFamily.Serif) },
+            title = { Text("Attribution impossible", fontFamily = NotoSerif, fontWeight = FontWeight.Bold) },
+            text = { Text(message, fontFamily = NotoSerif) },
             confirmButton = {
                 Button(onClick = viewModel::dismissError) {
                     Text(stringResource(R.string.ok))
@@ -112,14 +112,14 @@ fun ArchetypeContent(
                 ) {
                     Text(
                         text       = stringResource(R.string.archetype_niveau),
-                        fontFamily = FontFamily.Serif,
+                        fontFamily = NotoSerif,
                         fontSize   = 10.sp,
                         fontWeight = FontWeight.Bold,
                         color      = if (uiState.estComplet) VoyageurColors.NomCaracteristique.copy(alpha = 0.3f) else VoyageurColors.NomCaracteristique
                     )
                     Text(
                         text       = stringResource(R.string.archetype_nb),
-                        fontFamily = FontFamily.Serif,
+                        fontFamily = NotoSerif,
                         fontSize   = 10.sp,
                         fontWeight = FontWeight.Bold,
                         color      = if (uiState.estComplet) VoyageurColors.NomCaracteristique.copy(alpha = 0.3f) else VoyageurColors.NomCaracteristique,
@@ -208,7 +208,7 @@ fun NiveauRow(item: NiveauItem, estComplet: Boolean, onClick: () -> Unit) {
                 if (item.selectionne) append("▶ ")
                 append("+${item.niveau}")
             },
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize   = 14.sp,
             fontWeight = if (item.selectionne) FontWeight.Bold else FontWeight.Normal,
             color      = when {
@@ -219,7 +219,7 @@ fun NiveauRow(item: NiveauItem, estComplet: Boolean, onClick: () -> Unit) {
         )
         Text(
             text       = item.restant.toString(),
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize   = 14.sp,
             fontWeight = if (item.selectionne) FontWeight.Bold else FontWeight.Normal,
             color      = when {
@@ -255,14 +255,14 @@ fun CompetenceArchetypeRow(comp: CompetenceArchetype, estComplet: Boolean, onCli
     ) {
         Text(
             text       = comp.nom,
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize   = 13.sp,
             color      = if (comp.estGrise) VoyageurColors.NomCaracteristique.copy(alpha = 0.2f) else VoyageurColors.NomCaracteristique,
             modifier   = Modifier.weight(1f)
         )
         Text(
             text       = niveauStr,
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize   = 13.sp,
             fontWeight = if (comp.niveau != null) FontWeight.Bold else FontWeight.Normal,
             color      = when {

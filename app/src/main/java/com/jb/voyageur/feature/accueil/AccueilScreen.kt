@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -29,6 +28,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.jb.voyageur.R
 import com.jb.voyageur.core.ui.composable.ParcheminBackground
 import com.jb.voyageur.core.ui.theme.Luminari
+import com.jb.voyageur.core.ui.theme.NotoSerif
 
 @Composable
 fun AccueilScreen(
@@ -91,7 +91,7 @@ fun AccueilContent(
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.accueil_sous_titre),
-                fontFamily = FontFamily.Serif,
+                fontFamily = NotoSerif,
                 fontSize = 18.sp,
                 textAlign = TextAlign.Center
             )

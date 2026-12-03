@@ -23,8 +23,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import com.jb.voyageur.core.ui.theme.NotoSerif
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -206,7 +206,7 @@ fun MainScreen(
                             label = { 
                                 Text(
                                     text = stringResource(item.labelRes), 
-                                    fontFamily = FontFamily.Serif, 
+                                    fontFamily = NotoSerif, 
                                     fontSize = 18.sp
                                 ) 
                             },
@@ -242,7 +242,7 @@ fun MainScreen(
 
                     // Sauvegarde
                     NavigationDrawerItem(
-                        label = { Text(stringResource(NavItem.Sauvegarde.labelRes), fontFamily = FontFamily.Serif, fontSize = 18.sp) },
+                        label = { Text(stringResource(NavItem.Sauvegarde.labelRes), fontFamily = NotoSerif, fontSize = 18.sp) },
                         selected = currentRoute == NavItem.Sauvegarde.route,
                         onClick = {
                             scope.launch { drawerState.close() }
@@ -260,7 +260,7 @@ fun MainScreen(
 
                     // Aide
                     NavigationDrawerItem(
-                        label = { Text(stringResource(NavItem.Aide.labelRes), fontFamily = FontFamily.Serif, fontSize = 18.sp) },
+                        label = { Text(stringResource(NavItem.Aide.labelRes), fontFamily = NotoSerif, fontSize = 18.sp) },
                         selected = currentRoute == NavItem.Aide.route,
                         onClick = {
                             scope.launch { drawerState.close() }
@@ -276,7 +276,7 @@ fun MainScreen(
 
                     // Retour
                     NavigationDrawerItem(
-                        label = { Text(stringResource(R.string.menu_retour), fontFamily = FontFamily.Serif, fontSize = 18.sp) },
+                        label = { Text(stringResource(R.string.menu_retour), fontFamily = NotoSerif, fontSize = 18.sp) },
                         selected = false,
                         onClick = {
                             scope.launch { drawerState.close() }
@@ -317,7 +317,7 @@ fun MainScreen(
                     title = {
                         Text(
                             text = titleText,
-                            fontFamily = FontFamily.Serif,
+                            fontFamily = NotoSerif,
                             fontSize = 26.sp,
                             modifier = Modifier.clickable(enabled = !isSpecialScreen) { showRenameDialog = true }
                         )
@@ -442,7 +442,7 @@ fun MainScreen(
                     OutlinedTextField(
                         value = tempName,
                         onValueChange = { tempName = it },
-                        textStyle = TextStyle(fontFamily = FontFamily.Serif),
+                        textStyle = TextStyle(fontFamily = NotoSerif),
                         modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
                     )
                 },

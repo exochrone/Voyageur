@@ -16,11 +16,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jb.voyageur.core.ui.theme.NotoSerif
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jb.voyageur.R
@@ -80,7 +80,7 @@ fun CaracteristiquesScreen(
         }
         CaracteristiquesUiState.Error -> {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(text = "Erreur de chargement...", fontFamily = FontFamily.Serif)
+                Text(text = "Erreur de chargement...", fontFamily = NotoSerif)
             }
         }
         is CaracteristiquesUiState.Success -> {
@@ -330,7 +330,7 @@ fun CaracteristiquesListe(
 
                 Text(
                     text = annotatedString,
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize = 16.sp,
                     color = VoyageurColors.NomCaracteristique,
                     maxLines = 1,
@@ -471,8 +471,8 @@ private fun ThresholdItem(
             .padding(vertical = 0.dp, horizontal = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(text = stringResource(labelRes), fontFamily = FontFamily.Serif, fontSize = 16.sp, color = VoyageurColors.NomCaracteristique)
-        Text(text = valeur.toString(), fontFamily = FontFamily.Serif, fontSize = 18.sp, fontWeight = FontWeight.Normal, color = VoyageurColors.ValeurCaracteristique)
+        Text(text = stringResource(labelRes), fontFamily = NotoSerif, fontSize = 16.sp, color = VoyageurColors.NomCaracteristique)
+        Text(text = valeur.toString(), fontFamily = NotoSerif, fontSize = 18.sp, fontWeight = FontWeight.Normal, color = VoyageurColors.ValeurCaracteristique)
     }
 }
 
@@ -526,7 +526,7 @@ private fun FatigueItem(
     ) {
         Text(
             text = annotatedString,
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize = 17.sp,
             fontWeight = FontWeight.Normal
         )
@@ -549,10 +549,10 @@ fun ZoneAide(
             val aide = remember(champAide) {
                 provider.pour(champAide, context.resources)
             }
-            Text(text = aide.titre, fontFamily = FontFamily.Serif, fontSize = 24.sp)
+            Text(text = aide.titre, fontFamily = NotoSerif, fontSize = 24.sp)
             if (aide.description.isNotEmpty()) {
                 Spacer(Modifier.height(8.dp))
-                Text(text = aide.description, fontFamily = FontFamily.Serif, fontSize = 16.sp)
+                Text(text = aide.description, fontFamily = NotoSerif, fontSize = 16.sp)
             }
         } else {
             Text(text = stringResource(R.string.aide_invitation))

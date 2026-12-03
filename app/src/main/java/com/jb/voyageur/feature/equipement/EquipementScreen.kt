@@ -15,8 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import com.jb.voyageur.core.ui.theme.NotoSerif
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,7 +52,7 @@ fun EquipementScreen(
             }
             EquipementUiState.Error -> {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(text = "Erreur de chargement...", fontFamily = FontFamily.Serif)
+                    Text(text = "Erreur de chargement...", fontFamily = NotoSerif)
                 }
             }
             is EquipementUiState.Success -> {
@@ -205,7 +205,7 @@ fun EquipementContent(
                         R.string.equipement_fortune,
                         uiState.fortune
                     ),
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize   = 15.sp,
                     fontWeight = FontWeight.Bold,
                     color      = if (uiState.fortune < 0)
@@ -220,7 +220,7 @@ fun EquipementContent(
                         uiState.colonnePossedes.encTotal,
                         uiState.encMax
                     ),
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize   = 13.sp,
                     color      = if (uiState.colonnePossedes.encTotal > uiState.encMax)
                         VoyageurColors.ValeurCaracteristique
@@ -244,7 +244,7 @@ fun ColonnePossedes(
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(
                 text      = stringResource(R.string.equipement_aucun_objet),
-                fontFamily = FontFamily.Serif,
+                fontFamily = NotoSerif,
                 color     = VoyageurColors.NomCaracteristique.copy(alpha = 0.5f)
             )
         }
@@ -305,14 +305,14 @@ fun ObjetPossedeRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = objet.nom,
-                fontFamily = FontFamily.Serif,
+                fontFamily = NotoSerif,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black
             )
             Text(
                 text = "Enc : ${formatEnc(objet.encombrementTotal)} - Prix : ${objet.prixTotal}d",
-                fontFamily = FontFamily.Serif,
+                fontFamily = NotoSerif,
                 fontSize = 12.sp,
                 color = VoyageurColors.NomCaracteristique.copy(alpha = 0.8f)
             )
@@ -320,7 +320,7 @@ fun ObjetPossedeRow(
 
         Text(
             text = "x${objet.quantite}",
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
             color = Color.Black,
@@ -379,14 +379,14 @@ fun ObjetCatalogueRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = objet.nom,
-                fontFamily = FontFamily.Serif,
+                fontFamily = NotoSerif,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black
             )
             Text(
                 text = "Enc : ${formatEnc(objet.encombrement)} - Prix : ${objet.prix}d",
-                fontFamily = FontFamily.Serif,
+                fontFamily = NotoSerif,
                 fontSize = 12.sp,
                 color = VoyageurColors.NomCaracteristique.copy(alpha = 0.8f)
             )
@@ -395,7 +395,7 @@ fun ObjetCatalogueRow(
         if (quantite > 0) {
             Text(
                 text = "x$quantite",
-                fontFamily = FontFamily.Serif,
+                fontFamily = NotoSerif,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black,

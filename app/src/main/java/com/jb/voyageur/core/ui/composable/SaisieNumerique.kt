@@ -13,10 +13,10 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import com.jb.voyageur.R
+import com.jb.voyageur.core.ui.theme.NotoSerif
 
 @Composable
 fun SaisieNumerique(
@@ -40,7 +40,7 @@ fun SaisieNumerique(
             TextField(
                 value = textFieldValue,
                 onValueChange = { textFieldValue = it },
-                textStyle = TextStyle(fontFamily = FontFamily.Serif),
+                textStyle = TextStyle(fontFamily = NotoSerif),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier
                     .fillMaxWidth()

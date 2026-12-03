@@ -9,6 +9,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jb.voyageur.core.ui.theme.NotoSerif
 
 @Composable
 fun InfoAideContent(
@@ -20,21 +21,21 @@ fun InfoAideContent(
     Column(modifier.padding(16.dp)) {
         Text(
             text = titre,
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize = 24.sp,
             color = MaterialTheme.colorScheme.primary
         )
         Spacer(Modifier.height(12.dp))
         Text(
             text = description,
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize = 16.sp,
             lineHeight = 22.sp
         )
         mentions.forEach { mention ->
             Text(
                 text = mention,
-                fontFamily = FontFamily.Serif,
+                fontFamily = NotoSerif,
                 fontSize = 13.sp,
                 lineHeight = 18.sp,
                 fontWeight = FontWeight.Bold,

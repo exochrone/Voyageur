@@ -15,8 +15,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import com.jb.voyageur.core.ui.theme.NotoSerif
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
@@ -70,7 +70,7 @@ fun SectionDescription(
                     ) {
                         Text(
                             text = stringResource(R.string.vrai_revant),
-                            fontFamily = FontFamily.Serif,
+                            fontFamily = NotoSerif,
                             fontSize = 14.sp,
                             lineHeight = 14.sp,
                             fontWeight = if (!uiState.hautRevant) FontWeight.Bold else FontWeight.Normal,
@@ -79,10 +79,10 @@ fun SectionDescription(
                                 onDescriptionChange(ChampDescription.HAUT_REVANT, "false")
                             }
                         )
-                        Text(text = "/", color = Color.Gray, fontFamily = FontFamily.Serif, fontSize = 14.sp)
+                        Text(text = "/", color = Color.Gray, fontFamily = NotoSerif, fontSize = 14.sp)
                         Text(
                             text = stringResource(R.string.haut_revant),
-                            fontFamily = FontFamily.Serif,
+                            fontFamily = NotoSerif,
                             fontSize = 14.sp,
                             lineHeight = 14.sp,
                             fontWeight = if (uiState.hautRevant) FontWeight.Bold else FontWeight.Normal,
@@ -107,7 +107,7 @@ fun SectionDescription(
                         ) {
                             Text(
                                 text = stringResource(R.string.homme),
-                                fontFamily = FontFamily.Serif,
+                                fontFamily = NotoSerif,
                                 fontSize = 14.sp,
                                 lineHeight = 14.sp,
                                 fontWeight = if (uiState.sexe == Sexe.HOMME) FontWeight.Bold else FontWeight.Normal,
@@ -116,10 +116,10 @@ fun SectionDescription(
                                     onDescriptionChange(ChampDescription.SEXE, Sexe.HOMME.name)
                                 }
                             )
-                            Text(text = "/", color = Color.Gray, fontFamily = FontFamily.Serif, fontSize = 14.sp)
+                            Text(text = "/", color = Color.Gray, fontFamily = NotoSerif, fontSize = 14.sp)
                             Text(
                                 text = stringResource(R.string.femme),
-                                fontFamily = FontFamily.Serif,
+                                fontFamily = NotoSerif,
                                 fontSize = 14.sp,
                                 lineHeight = 14.sp,
                                 fontWeight = if (uiState.sexe == Sexe.FEMME) FontWeight.Bold else FontWeight.Normal,
@@ -215,7 +215,7 @@ fun SectionDescription(
                 Text(
                     text = stringResource(R.string.description_signes_particuliers),
                     color = VoyageurColors.NomCaracteristique,
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize = 14.sp
                 )
                 if (uiState.signeParticulier.isNotBlank()) {
@@ -223,7 +223,7 @@ fun SectionDescription(
                         text = uiState.signeParticulier,
                         color = Color.Black,
                         fontWeight = FontWeight.Normal,
-                        fontFamily = FontFamily.Serif,
+                        fontFamily = NotoSerif,
                         fontSize = 14.sp,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -264,8 +264,8 @@ fun SectionDescription(
                     min = 3,
                     max = minOf(16, maxBeaute),
                     valeurDisplay = uiState.beaute.toString(),
-                    labelFontFamily = FontFamily.Serif,
-                    valueFontFamily = FontFamily.Serif,
+                    labelFontFamily = NotoSerif,
+                    valueFontFamily = NotoSerif,
                     spacerEnabled = false,
                     onValeurChange = onBeauteChange,
                     onAideRequise = { onDemanderAide(ChampAffichage.Beaute) },
@@ -273,7 +273,7 @@ fun SectionDescription(
                 )
                 Text(
                     text = beauteAdjectif,
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Normal,
                     color = Color.Black,
@@ -310,7 +310,7 @@ fun SectionDescription(
                 OutlinedTextField(
                     value = tempValeur,
                     onValueChange = { tempValeur = it },
-                    textStyle = TextStyle(fontFamily = FontFamily.Serif),
+                    textStyle = TextStyle(fontFamily = NotoSerif),
                     keyboardOptions = if (isNumeric) KeyboardOptions(keyboardType = KeyboardType.Number) else KeyboardOptions.Default,
                     modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
                 )
@@ -355,7 +355,7 @@ fun DescriptionLabel(
         Text(
             text = "$label ",
             color = VoyageurColors.NomCaracteristique,
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize = 14.sp,
             lineHeight = 14.sp
         )
@@ -363,7 +363,7 @@ fun DescriptionLabel(
             text = valeur.ifBlank { "—" },
             color = valueColor,
             fontWeight = FontWeight.Normal,
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize = 14.sp,
             lineHeight = 14.sp
         )

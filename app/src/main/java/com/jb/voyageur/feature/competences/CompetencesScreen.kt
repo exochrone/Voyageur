@@ -20,8 +20,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import com.jb.voyageur.core.ui.theme.NotoSerif
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -66,7 +66,7 @@ fun CompetencesScreen(
             }
             CompetencesUiState.Error -> {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(text = "Erreur de chargement...", fontFamily = FontFamily.Serif)
+                    Text(text = "Erreur de chargement...", fontFamily = NotoSerif)
                 }
             }
             is CompetencesUiState.Success -> {
@@ -161,7 +161,7 @@ fun CompetencesScreen(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    textStyle = TextStyle(fontFamily = FontFamily.Serif),
+                    textStyle = TextStyle(fontFamily = NotoSerif),
                     label = { Text("Nom de la compétence") },
                     singleLine = true
                 )
@@ -193,7 +193,7 @@ fun CompetencesScreen(
                     OutlinedTextField(
                         value = newName,
                         onValueChange = { newName = it },
-                        textStyle = TextStyle(fontFamily = FontFamily.Serif),
+                        textStyle = TextStyle(fontFamily = NotoSerif),
                         label = { Text("Renommer") },
                         singleLine = true
                     )
@@ -409,7 +409,7 @@ fun CompetencesContent(
                 if (uiState.hautRevant) {
                     Text(
                         text = stringResource(R.string.sorts_points_sorts, uiState.pointsSortsUtilises),
-                        fontFamily = FontFamily.Serif,
+                        fontFamily = NotoSerif,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                         color = VoyageurColors.NomCaracteristique,
@@ -444,7 +444,7 @@ fun CompetencesContent(
 
                 Text(
                     text = annotatedText,
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize = 16.sp,
                     color = VoyageurColors.NomCaracteristique,
                     textAlign = TextAlign.End,
@@ -470,7 +470,7 @@ fun PlaceholderRow(
         Spacer(Modifier.weight(0.10f))
         Text(
             text = ".........................",
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize = 16.sp,
             color = VoyageurColors.NomCaracteristique.copy(alpha = 0.5f),
             modifier = Modifier.weight(0.50f)

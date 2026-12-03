@@ -16,8 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import com.jb.voyageur.core.ui.theme.NotoSerif
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -54,7 +54,7 @@ fun SortsScreen(
             }
             SortsUiState.Error -> {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(text = "Erreur de chargement...", fontFamily = FontFamily.Serif)
+                    Text(text = "Erreur de chargement...", fontFamily = NotoSerif)
                 }
             }
             is SortsUiState.Success -> {
@@ -220,7 +220,7 @@ fun SortsContent(
             ) {
                 Text(
                     text = stringResource(R.string.sorts_points_sorts, state.pointsSortsUtilises),
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     color = VoyageurColors.NomCaracteristique,
@@ -228,7 +228,7 @@ fun SortsContent(
                 )
                 Text(
                     text = stringResource(R.string.sorts_points_restants, state.pointsRestantsGlobal),
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize = 14.sp,
                     color = if (state.pointsRestantsGlobal < 0) VoyageurColors.ValeurCaracteristique else Color.Black,
                     textAlign = TextAlign.End
@@ -267,7 +267,7 @@ fun SpellRow(
             .fillMaxWidth()
             .clickable { onClick() }
             .padding(horizontal = 24.dp, vertical = 12.dp),
-        fontFamily = FontFamily.Serif,
+        fontFamily = NotoSerif,
         fontSize = 16.sp,
         color = when {
             isConnuColumn || estAchete -> VoyageurColors.NomCaracteristique // Bleu
@@ -296,7 +296,7 @@ fun AchatSortDialog(
         title = { 
             Text(
                 text = sort.nomPur, 
-                fontFamily = FontFamily.Serif,
+                fontFamily = NotoSerif,
                 fontWeight = FontWeight.Bold
             ) 
         },
@@ -307,7 +307,7 @@ fun AchatSortDialog(
                     Spacer(Modifier.height(8.dp))
                 }
 
-                Text(text = "Difficulté : ${sort.diffFull}", fontFamily = FontFamily.Serif)
+                Text(text = "Difficulté : ${sort.diffFull}", fontFamily = NotoSerif)
                 
                 Spacer(Modifier.height(8.dp))
 
@@ -316,16 +316,16 @@ fun AchatSortDialog(
                     Spacer(Modifier.height(4.dp))
                 }
 
-                Text(stringResource(R.string.sorts_cout, coutBase), fontFamily = FontFamily.Serif)
+                Text(stringResource(R.string.sorts_cout, coutBase), fontFamily = NotoSerif)
                 if (supplement > 0) {
-                    Text(stringResource(R.string.sorts_supplement, supplement), fontFamily = FontFamily.Serif)
+                    Text(stringResource(R.string.sorts_supplement, supplement), fontFamily = NotoSerif)
                 }
                 
                 val finalTotal = if (estConnu) coutBase + supplement else coutTotal
                 if (finalTotal != coutBase) {
                     Text(
                         text = stringResource(R.string.sorts_total, finalTotal),
-                        fontFamily = FontFamily.Serif,
+                        fontFamily = NotoSerif,
                         fontWeight = FontWeight.Bold
                     )
                 }

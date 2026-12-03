@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jb.voyageur.core.ui.theme.NotoSerif
 import com.jb.voyageur.core.ui.theme.VoyageurColors
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -43,8 +44,8 @@ fun CaracteristiqueRow(
     min: Int = 6,
     max: Int = 15,
     valeurDisplay: String = valeur.toString(),
-    labelFontFamily: FontFamily = FontFamily.Serif,
-    valueFontFamily: FontFamily = FontFamily.Serif,
+    labelFontFamily: FontFamily = NotoSerif,
+    valueFontFamily: FontFamily = NotoSerif,
     labelPaddingStart: androidx.compose.ui.unit.Dp = 0.dp,
     valuePaddingEnd: androidx.compose.ui.unit.Dp = 0.dp,
     spacerEnabled: Boolean = true,

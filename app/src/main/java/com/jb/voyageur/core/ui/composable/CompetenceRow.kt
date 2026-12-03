@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jb.voyageur.core.ui.theme.NotoSerif
 import com.jb.voyageur.core.ui.theme.VoyageurColors
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -88,7 +89,7 @@ fun CompetenceRow(
         // Libellé 50% — drag + tap aide
         Text(
             text = nom,
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize = 16.sp,
             fontWeight = if (isDragging) FontWeight.Bold else FontWeight.Normal,
             color = VoyageurColors.NomCaracteristique,
@@ -191,7 +192,7 @@ fun CompetenceRow(
                     text = signe,
                     modifier = Modifier.width(12.dp),
                     textAlign = TextAlign.Center,
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     color = couleurNiveau
@@ -199,7 +200,7 @@ fun CompetenceRow(
                 Text(
                     text = nombre,
                     textAlign = TextAlign.Start,
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     color = couleurNiveau
@@ -210,7 +211,7 @@ fun CompetenceRow(
         // Points dépensés 15%
         Text(
             text = if (coutCumule > 0) "$coutCumule" else "",
-            fontFamily = FontFamily.Serif,
+            fontFamily = NotoSerif,
             fontSize = 10.sp,
             color = Color(0xFF808080),
             textAlign = TextAlign.End,

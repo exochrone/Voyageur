@@ -10,8 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import com.jb.voyageur.core.ui.theme.NotoSerif
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -87,7 +87,7 @@ fun SauvegardeScreen(
             ) {
                 Text(
                     text = stringResource(R.string.sauvegarde_bouton_json),
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Normal,
                     color = Color.White,
@@ -111,7 +111,7 @@ fun SauvegardeScreen(
             ) {
                 Text(
                     text = stringResource(R.string.sauvegarde_bouton_pdf),
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Normal,
                     color = Color.White,
@@ -136,7 +136,7 @@ fun SauvegardeScreen(
             ) {
                 Text(
                     text = stringResource(R.string.sauvegarde_bouton_txt),
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = NotoSerif,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Normal,
                     color = Color.White,

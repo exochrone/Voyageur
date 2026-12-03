@@ -10,10 +10,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import dev.jeziellago.compose.markdowntext.MarkdownText
 import com.jb.voyageur.core.ui.composable.ParcheminBackground
+import com.jb.voyageur.core.ui.theme.NotoSerif
 import com.jb.voyageur.core.ui.theme.VoyageurColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -49,7 +49,7 @@ fun AideScreen() {
                     markdown = markdownContent!!,
                     style = MaterialTheme.typography.bodyMedium.copy(
                         color = Color.Black,
-                        fontFamily = FontFamily.Serif
+                        fontFamily = NotoSerif
                     )
                 )
             }
