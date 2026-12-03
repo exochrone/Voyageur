@@ -228,6 +228,7 @@ fun CompetenceRow(
             valeurInitiale = niveauActuel,
             min = borneInf,
             max = borneSup,
+            autoriserSigne = true,
             onValider = { onNiveauChange(it); showSaisieDialog = false },
             onDismiss = { showSaisieDialog = false }
         )
