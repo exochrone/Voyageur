@@ -3,8 +3,7 @@ package com.jb.voyageur.feature.archetype
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jb.voyageur.core.domain.model.Archetype
-import com.jb.voyageur.core.domain.model.Voyageur
+import com.jb.voyageur.core.domain.model.*
 import com.jb.voyageur.core.domain.repository.VoyageurRepository
 import com.jb.voyageur.core.domain.usecase.ModifierArchetypeUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -174,13 +173,27 @@ class ArchetypeViewModel @Inject constructor(
                     }
                     
                     val niveauActuel = getNiveauActuel(this, key)
+                    val voie = try { VoieDraconic.valueOf(key.uppercase()) } catch (e: Exception) { null }
+                    val niveauBase = when {
+                        voie != null -> -11
+                        troncCorps.membres.contains(key) || troncArmes.membres.contains(key) -> -6
+                        key.startsWith("CUSTOM:") -> {
+                            try {
+                                val familleName = key.split(":")[1]
+                                FamilleCompetence.valueOf(familleName).base
+                            } catch (e: Exception) { -4 }
+                        }
+                        else -> CatalogueCompetences.toutes.find { it.nom == key }?.niveauBase ?: -4
+                    }
                     val estGrise = !estComplet && affichage == null && niveauActuel > niveauSelectionne
 
                     CompetenceArchetype(
-                        nom     = nom,
-                        key     = key,
-                        niveau  = affichage,
-                        estGrise = estGrise
+                        nom          = nom,
+                        key          = key,
+                        niveau       = affichage,
+                        estGrise     = estGrise,
+                        niveauActuel = niveauActuel,
+                        niveauBase   = niveauBase
                     )
                 }
             )
@@ -247,5 +260,7 @@ data class CompetenceArchetype(
     val nom:      String,
     val key:      String,
     val niveau:   Int?,     // null = "-", 0..11 = attribué
-    val estGrise: Boolean = false
+    val estGrise: Boolean = false,
+    val niveauActuel: Int = 0,
+    val niveauBase: Int = -4
 )

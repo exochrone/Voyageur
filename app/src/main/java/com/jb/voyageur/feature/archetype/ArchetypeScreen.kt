@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -253,13 +254,28 @@ fun CompetenceArchetypeRow(comp: CompetenceArchetype, estComplet: Boolean, onCli
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment     = Alignment.CenterVertically
     ) {
-        Text(
-            text       = comp.nom,
-            fontFamily = NotoSerif,
-            fontSize   = 13.sp,
-            color      = if (comp.estGrise) VoyageurColors.NomCaracteristique.copy(alpha = 0.2f) else VoyageurColors.NomCaracteristique,
-            modifier   = Modifier.weight(1f)
-        )
+        Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text       = comp.nom,
+                fontFamily = NotoSerif,
+                fontSize   = 13.sp,
+                maxLines   = 1,
+                overflow   = TextOverflow.Ellipsis,
+                color      = if (comp.estGrise) VoyageurColors.NomCaracteristique.copy(alpha = 0.2f) else VoyageurColors.NomCaracteristique,
+                modifier   = Modifier.weight(1f, fill = false)
+            )
+            if (comp.niveauActuel != comp.niveauBase) {
+                val niv = if (comp.niveauActuel > 0) "+${comp.niveauActuel}" else comp.niveauActuel.toString()
+                Text(
+                    text       = "($niv)",
+                    modifier   = Modifier.padding(start = 6.dp),
+                    fontFamily = NotoSerif,
+                    fontSize   = 13.sp,
+                    fontWeight = FontWeight.Normal,
+                    color      = if (comp.estGrise) VoyageurColors.NomCaracteristique.copy(alpha = 0.2f) else VoyageurColors.NomCaracteristique
+                )
+            }
+        }
         Text(
             text       = niveauStr,
             fontFamily = NotoSerif,
